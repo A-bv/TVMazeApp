@@ -38,7 +38,7 @@ struct ShowDetailView: View {
                 }
                 
                 Text("\(show.years) • \(show.status)").foregroundStyle(.secondary)
-                Text("\(show.type) • \(show.language)").foregroundStyle(.secondary)
+                Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • ")).foregroundStyle(.secondary)
                 Text(show.genres).foregroundStyle(.secondary)
                 Spacer()
                 Text(show.summary)
