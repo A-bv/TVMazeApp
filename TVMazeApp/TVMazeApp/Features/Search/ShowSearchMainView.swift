@@ -20,7 +20,8 @@ struct ShowSearchMainView: View {
         static let emptyIcon = "tv"
     }
     
-    @State private var viewModel = ShowSearchViewModel()
+    let viewModel: ShowSearchViewModel
+
     @State private var searchText = ""
     @State private var submittedSearch = ""
 
@@ -79,6 +80,6 @@ struct ShowSearchMainView: View {
 }
 
 #Preview {
-    ShowSearchMainView()
+    ShowSearchMainView(viewModel: ShowSearchViewModel())
         .modelContainer(for: SavedShowModel.self, inMemory: true)
 }

@@ -9,15 +9,18 @@ import XCTest
 
 final class TVMazeAppUITests: XCTestCase {
     private enum Constants {
-        static let search = "girls"
+        static let search = "show"
+        static let noResultsSearch = "nothing"
+        static let failingSearch = "fail"
+        static let showName = "Northern Lights"
         static let addLabel = "Add to favorites"
         static let removeLabel = "Remove from favorites"
         static let favoritesTab = "Favorites"
-        static let searchTab = "Search"
         static let deleteLabel = "Delete"
-        static let showName = "Girls"
+        static let noResultsTitle = "No Results for “nothing”"
+        static let errorTitle = "Something went wrong"
         static let systemSearchClearButton = "_UITextFieldClearButton"
-        static let timeout: TimeInterval = 15
+        static let timeout: TimeInterval = 10
     }
 
     override func setUpWithError() throws {
@@ -27,27 +30,23 @@ final class TVMazeAppUITests: XCTestCase {
     @MainActor
     func testSearchFavoriteAndDeleteFlow() {
         let app = launchedApp()
-        openTab(Constants.favoritesTab, in: app)
-        let favoritesBefore = app.cells.count
-
-        openTab(Constants.searchTab, in: app)
-        search(in: app)
+        search(Constants.search, in: app)
         let addButton = app.buttons[Constants.addLabel].firstMatch
         XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
         addButton.tap()
         XCTAssertTrue(app.buttons[Constants.removeLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
 
         openTab(Constants.favoritesTab, in: app)
-        XCTAssertEqual(app.cells.count, favoritesBefore + 1)
+        XCTAssertEqual(app.cells.count, 1)
         app.cells.firstMatch.swipeLeft()
         app.buttons[Constants.deleteLabel].firstMatch.tap()
-        XCTAssertEqual(app.cells.count, favoritesBefore)
+        XCTAssertEqual(app.cells.count, 0)
     }
 
     @MainActor
     func testResultsStayAfterComingBackFromAShow() {
         let app = launchedApp()
-        search(in: app)
+        search(Constants.search, in: app)
         let showName = app.staticTexts[Constants.showName].firstMatch
         XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
         showName.tap()
@@ -60,9 +59,23 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    func testSearchWithNoResultsShowsNoResults() {
+        let app = launchedApp()
+        search(Constants.noResultsSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.noResultsTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testFailingSearchShowsTheError() {
+        let app = launchedApp()
+        search(Constants.failingSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.errorTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
     func testSearchResultsHaveNoAccessibilityIssues() throws {
         let app = launchedApp()
-        search(in: app)
+        search(Constants.search, in: app)
         XCTAssertTrue(app.buttons[Constants.addLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
         try app.performAccessibilityAudit { issue in
             issue.detailedDescription.contains(Constants.systemSearchClearButton)
@@ -78,11 +91,11 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
-    private func search(in app: XCUIApplication) {
+    private func search(_ text: String, in app: XCUIApplication) {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: Constants.timeout))
         field.tap()
-        field.typeText(Constants.search + "\n")
+        field.typeText(text + "\n")
     }
 
     @MainActor

@@ -15,10 +15,12 @@ struct MainTabView: View {
         static let favoritesIcon = "heart"
     }
 
+    let searchViewModel: ShowSearchViewModel
+
     var body: some View {
         TabView {
             Tab(Constants.searchTitle, systemImage: Constants.searchIcon) {
-                ShowSearchMainView()
+                ShowSearchMainView(viewModel: searchViewModel)
             }
             Tab(Constants.favoritesTitle, systemImage: Constants.favoritesIcon) {
                 FavoritesView()

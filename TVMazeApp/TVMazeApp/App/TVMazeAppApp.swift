@@ -10,9 +10,11 @@ import SwiftData
 
 @main
 struct TVMazeAppApp: App {
+    @State private var searchViewModel = ShowSearchViewModel()
+
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            MainTabView(searchViewModel: searchViewModel)
         }
         .modelContainer(for: SavedShowModel.self)
     }
