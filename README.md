@@ -36,7 +36,7 @@ With SwiftData, simple reads and writes can stay in the views, since SwiftData k
 
 ### Views (UI)
 
-- **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. A view that has a ViewModel declares it with `@State`, instead of the older `@StateObject`, so SwiftUI creates it only once.
+- **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. The ViewModel is created once with `@State`, instead of the older `@StateObject`, and passed to the screen that uses it.
 - **Navigation:** screens open the next one themselves. Tapping a card follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
 - **Liquid Glass (iOS 26):** Apple's new see-through design. `glassEffect` gives any view the glass look, and the `.glassProminent` button style makes a button stand out with it.
 - **Search:** `.searchable` adds the standard iOS search bar, and `.onSubmit(of: .search)` asks the ViewModel for results when the user presses Search on the keyboard.
@@ -47,11 +47,11 @@ With SwiftData, simple reads and writes can stay in the views, since SwiftData k
 
 ### ViewModel (logic)
 
-- **Observation (iOS 17):** marking the ViewModel `@Observable` lets the view observe its changes, with no extra code. It replaces the older `ObservableObject` and works with `@State` in the view.
+- **Observation (iOS 17):** marking the ViewModel `@Observable` lets the view observe its changes, with no extra code. It replaces the older `ObservableObject`, and the view still updates when it receives the ViewModel as a plain property.
 - **Concurrency (Xcode 26):** with the new `MainActor` default isolation, all code runs on the main thread, the one that updates the screen, unless marked otherwise. So the ViewModel needs no `@MainActor`, and the app passes Swift 6's strict concurrency checks.
 - **Loading and errors:** the ViewModel tracks loading and errors, so the screen shows a spinner while waiting and an error message when something fails.
 - **Transformer:** the API sends raw data, such as dates like "2016-07-15" and summaries with HTML tags. The Transformer turns it into the domain models the screens use: years like "2016 – 2025", a rating like "8.4", the summary as plain text, and a default when a field is missing. When the API changes, the screens don't have to.
-- **Dependency injection:** to make the ViewModel testable, its service goes through a protocol, with the real one as the default, so tests can pass a fake one, called a mock.
+- **Dependency injection:** the ViewModel receives its service through a protocol, so unit tests can give it a fake service. The screen receives its ViewModel the same way, so UI tests can run the app with a fake service too.
 
 ### Networking
 
