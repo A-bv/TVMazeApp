@@ -28,7 +28,7 @@ The app follows MVVM (Model, View, ViewModel). The code has three roles:
 - **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
 - **The ViewModel** holds the logic behind a screen, like loading search results or handling an error. It gives the views what to display, and since it has no UI, it can be tested without one.
 
-With SwiftData, simple reads and writes can stay in the views, since SwiftData keeps the screen up to date by itself. Favorites work this way, so they skip the ViewModel.
+**SwiftData exception:** screens that save and read persisted data (e.g. the favorites here) use the local store directly, without a ViewModel, because SwiftData already handles that. This is the MV pattern (Model-View), and it's why the diagram has a direct arrow from the Screens to the Local store. A ViewModel is added only when there's extra logic.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
