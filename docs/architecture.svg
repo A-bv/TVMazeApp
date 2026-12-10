@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 630" width="1010" height="630" role="img" aria-labelledby="title desc">
   <title id="title">TVMazeApp architecture</title>
-  <desc id="desc">The App (@main) shows the tab bar and creates the SwiftData store. The tab bar, a TabView, has one tab per feature. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVMaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, and the favorite list save, delete and read favorites directly in SwiftData, the persistence layer, at the same level as networking.</desc>
+  <desc id="desc">The App (@main) shows the tab bar and creates the search ViewModel and the SwiftData store. The tab bar, a TabView, has a Search tab and a Favorites tab. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVMaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, saves and deletes favorites, and the favorite list reads and deletes them, directly in SwiftData, the persistence layer, at the same level as networking.</desc>
   <style>
     .band { fill: #f6f8fa; }
     .box { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; }
@@ -35,7 +35,7 @@
 
   <rect class="box" x="20" y="16" width="960" height="56" rx="10"/>
   <text class="type" x="500" y="40" text-anchor="middle">App</text>
-  <text class="role" x="500" y="60" text-anchor="middle">@main · shows the tab bar · creates the SwiftData store</text>
+  <text class="role" x="500" y="60" text-anchor="middle">@main · shows the tab bar · creates the ViewModel and the SwiftData store</text>
   <text class="layer" x="964" y="36" text-anchor="end">ENTRY POINT</text>
 
   <rect class="band" x="20" y="96" width="960" height="210" rx="12"/>
@@ -43,7 +43,7 @@
 
   <rect class="box" x="40" y="134" width="920" height="46" rx="10"/>
   <text class="type" x="500" y="153" text-anchor="middle">Tab bar</text>
-  <text class="role" x="500" y="171" text-anchor="middle">TabView · one tab per feature</text>
+  <text class="role" x="500" y="171" text-anchor="middle">TabView · Search and Favorites tabs</text>
   <path class="edge" d="M500,72 V132" marker-end="url(#arrow)"/>
 
   <text class="column" x="310" y="210" text-anchor="middle">Feature (e.g. search)</text>

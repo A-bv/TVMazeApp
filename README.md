@@ -31,7 +31,7 @@ The app follows the MVVM architecture (Model–View–ViewModel), which splits t
 With SwiftData, simple reads and writes can stay in the views, since SwiftData keeps the screen up to date by itself. Favorites work this way, so they skip the ViewModel.
 
 <p align="center">
-  <img src="docs/architecture.svg" width="860" alt="The App (@main) shows the tab bar and creates the SwiftData store. The tab bar, a TabView, has one tab per feature. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVMaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, and the favorite list save, delete and read favorites directly in SwiftData, the persistence layer, at the same level as networking.">
+  <img src="docs/architecture.svg" width="860" alt="The App (@main) shows the tab bar and creates the search ViewModel and the SwiftData store. The tab bar, a TabView, has a Search tab and a Favorites tab. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVMaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, saves and deletes favorites, and the favorite list reads and deletes them, directly in SwiftData, the persistence layer, at the same level as networking.">
 </p>
 
 ### Views (UI)
@@ -39,7 +39,7 @@ With SwiftData, simple reads and writes can stay in the views, since SwiftData k
 - **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. The ViewModel is created once with `@State`, instead of the older `@StateObject`, and passed to the screen that uses it.
 - **Navigation:** screens open the next one themselves. Tapping a card follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
 - **Liquid Glass (iOS 26):** Apple's new see-through design. `glassEffect` gives any view the glass look, and the `.glassProminent` button style makes a button stand out with it.
-- **Search:** `.searchable` adds the standard iOS search bar, and `.onSubmit(of: .search)` asks the ViewModel for results when the user presses Search on the keyboard.
+- **Search:** `.searchable` adds the standard iOS search bar, and the ViewModel loads the results when the user presses Search on the keyboard.
 - **Empty states (iOS 17):** `ContentUnavailableView` shows a message before the first search or when a search fails, and Apple's standard "No Results" view when nothing is found.
 - **Accessibility:** VoiceOver labels describe what buttons do and what values mean, and text adapts to the user's chosen size.
 - **Localization (Xcode 15):** a String Catalog holds the app's text in English and French, instead of the older `.strings` files.
@@ -57,7 +57,7 @@ With SwiftData, simple reads and writes can stay in the views, since SwiftData k
 
 - **`async/await`:** the app waits for the API's answer without freezing the screen, instead of using the older completion handlers.
 - **`Decodable`:** turns the API's JSON text into networking models automatically. Fields the API sometimes leaves out are optional, so a missing one doesn't cause an error. Only the fields the app uses are decoded, so changes to the others can't break a search.
-- **Typed errors:** API failures use their own error type, so each failure is clear and easy to test.
+- **Typed errors:** API failures use their own error type, so tests check each one.
 - **DataSession:** a protocol that exists only for tests. In the app the service uses `URLSession`, but for tests we give it a fake session instead. Both follow `DataSession`, so the service accepts either one and is tested without internet.
 
 ### Persistence
