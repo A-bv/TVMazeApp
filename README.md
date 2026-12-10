@@ -15,7 +15,7 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking
 
 ## Features
 
-- Search shows from the [TVMaze API](https://www.tvmaze.com/api) by name and browse the results as poster cards.
+- Search shows from the [TVmaze API](https://www.tvmaze.com/api) by name and browse the results as poster cards.
 - Open a show for its full details and a link to its website.
 - Save favorites on device from any card or detail screen, and find them in their own tab.
 - Use the app in English or French.
@@ -40,6 +40,28 @@ The app follows MVVM (Model, View, ViewModel). The code has three roles:
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
+
+<details>
+<summary><b>Built with</b></summary>
+
+| Role | Kind | Name |
+| --- | --- | --- |
+| Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com` |
+
+The app uses no third-party library.
+
+</details>
+<details>
+<summary><b>Architecture alternatives</b></summary>
+
+Why not another architecture:
+
+- **MVC** puts the logic in view controllers. SwiftUI has none, and logic in views cannot be tested without the UI.
+- **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store is not needed.
+- **VIPER** splits each screen into five parts. Here the screens are small, so most parts would be nearly empty.
+- **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so these layers would only pass calls through.
+
+</details>
 
 ### Workflow
 
