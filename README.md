@@ -22,7 +22,7 @@ Search TV shows, open their details and keep favorites on device. A native Swift
 
 ## Architecture
 
-The app follows the MVVM architecture (Model–View–ViewModel), which splits the code into three roles:
+The app follows MVVM (Model, View, ViewModel). The code has three roles:
 
 - **Models** are types that hold data, like a show with its name, poster and rating. The app has three kinds, one per layer: networking, domain and persistence models.
 - **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
@@ -31,8 +31,27 @@ The app follows the MVVM architecture (Model–View–ViewModel), which splits t
 With SwiftData, simple reads and writes can stay in the views, since SwiftData keeps the screen up to date by itself. Favorites work this way, so they skip the ViewModel.
 
 <p align="center">
-  <img src="docs/architecture.svg" width="860" alt="The App (@main) shows the tab bar and creates the search ViewModel and the SwiftData store. The tab bar, a TabView, has a Search tab and a Favorites tab. In a feature, here search: the main view sends the search to the ViewModel and gets its state back, and opens the detail view with a NavigationLink. The ViewModel fetches from the service and gets networking models back, then passes them to the Transformer and gets domain models back. The service calls the TVMaze API over HTTPS with URLSession, behind the DataSession protocol that tests replace with a fake. Favorites: the favorite button, on the main and detail views, saves and deletes favorites, and the favorite list reads and deletes them, directly in SwiftData, the persistence layer, at the same level as networking.">
+  <a href="docs/architecture-dark.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens and creates the ViewModel and the Local store. Screens read and save in the Local store and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data, which sends requests through the Session to the Web API over HTTPS.">
+    </picture>
+  </a>
+  <br>
+  <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
+
+### Workflow
+
+1. **Launch.** The *App* creates the search *ViewModel* and the *Local store*, and opens the first *Screen*.
+2. **Action.** When you search, the screen asks its *ViewModel* to load the results.
+   - e.g. `ShowSearchViewModel.loadShows`.
+3. **Data.** The ViewModel asks the *Service*, which sends the request through the *Session* to the *Web API*. The *Transformer* shapes the answer for the screen.
+   - e.g. `ShowSearchTransformer`.
+4. **Saving.** When you tap the heart, the screen saves or removes the show in the Local store.
+   - e.g. `FavoriteButton`.
+5. **Next screen.** Tapping a card opens the show's detail screen.
+   - e.g. a `NavigationLink` in the search results.
 
 ### Views (UI)
 
