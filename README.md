@@ -1,6 +1,6 @@
 # TVMazeApp
 
-Search TV shows, open their details and keep favorites on device. A native SwiftUI app for iOS 26.5, built on the [TVMaze API](https://www.tvmaze.com/api) with no third-party dependencies.
+TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking, local storage, tests, accessibility and localization), built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![iOS 26.5+](https://img.shields.io/badge/iOS-26.5%2B-007AFF?logo=apple&logoColor=white)
@@ -15,7 +15,7 @@ Search TV shows, open their details and keep favorites on device. A native Swift
 
 ## Features
 
-- Search shows by name and browse the results as poster cards.
+- Search shows from the [TVMaze API](https://www.tvmaze.com/api) by name and browse the results as poster cards.
 - Open a show for its full details and a link to its website.
 - Save favorites on device from any card or detail screen, and find them in their own tab.
 - Use the app in English or French.
