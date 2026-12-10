@@ -77,7 +77,35 @@ final class TVMazeAppUITests: XCTestCase {
         let app = launchedApp()
         search(Constants.search, in: app)
         XCTAssertTrue(app.buttons[Constants.addLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
-        try app.performAccessibilityAudit { issue in
+        try audit(app)
+    }
+
+    @MainActor
+    func testShowDetailHasNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let showName = app.staticTexts[Constants.showName].firstMatch
+        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
+        showName.tap()
+        XCTAssertTrue(app.navigationBars[Constants.showName].waitForExistence(timeout: Constants.timeout))
+        try audit(app, for: .all.subtracting(.contrast))
+    }
+
+    @MainActor
+    func testFavoritesHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: Constants.timeout))
+        try audit(app)
+    }
+
+    @MainActor
+    private func audit(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType = .all) throws {
+        try app.performAccessibilityAudit(for: types) { issue in
             issue.detailedDescription.contains(Constants.systemSearchClearButton)
         }
     }
@@ -95,6 +123,7 @@ final class TVMazeAppUITests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: Constants.timeout))
         field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: Constants.timeout))
         field.typeText(text + "\n")
     }
 
