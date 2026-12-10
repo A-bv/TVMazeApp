@@ -70,6 +70,11 @@ struct ShowSearchMainView: View {
                             CardView(show: show)
                         }
                         .buttonStyle(.plain)
+                        .overlay(alignment: .topTrailing) {
+                            FavoriteButton(show: show)
+                                .glassEffect(.regular.interactive(), in: .circle)
+                                .padding()
+                        }
                     }
                 }
                 .padding()

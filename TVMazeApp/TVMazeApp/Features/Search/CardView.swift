@@ -20,15 +20,9 @@ struct CardView: View {
     
     var body: some View {
         VStack(alignment: .leading) {
-            ZStack(alignment: .topTrailing) {
-                PosterView(url: show.posterURL)
-                    .frame(width: Constants.posterWidth, height: Constants.posterHeight)
-                    .clipShape(.rect(cornerRadius: Constants.cornerRadius))
-                
-                FavoriteButton(show: show)
-                    .glassEffect(.regular.interactive(), in: .circle)
-                    .padding()
-            }
+            PosterView(url: show.posterURL)
+                .frame(width: Constants.posterWidth, height: Constants.posterHeight)
+                .clipShape(.rect(cornerRadius: Constants.cornerRadius))
             
             Text(show.name).font(.headline)
             Text("\(show.years) • \(show.status)")
