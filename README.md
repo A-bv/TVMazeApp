@@ -57,7 +57,7 @@ With SwiftData, simple reads and writes can stay in the views, since SwiftData k
 
 - **`async/await`:** the app waits for the API's answer without freezing the screen, instead of using the older completion handlers.
 - **`Decodable`:** turns the API's JSON text into networking models automatically. Fields the API sometimes leaves out are optional, so a missing one doesn't cause an error. Only the fields the app uses are decoded, so changes to the others can't break a search.
-- **Typed errors:** API failures use their own error type, so tests check each one.
+- **Typed errors:** API failures use their own error type, so tests check how the service fails.
 - **DataSession:** a protocol that exists only for tests. In the app the service uses `URLSession`, but for tests we give it a fake session instead. Both follow `DataSession`, so the service accepts either one and is tested without internet.
 
 ### Persistence
