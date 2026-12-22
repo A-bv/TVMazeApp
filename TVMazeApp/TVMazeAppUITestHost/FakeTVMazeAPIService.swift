@@ -7,17 +7,23 @@
 
 import Foundation
 
-struct FakeTVMazeAPIService: TVMazeAPIService {
+final class FakeTVMazeAPIService: TVMazeAPIService {
     private enum Constants {
         static let noResultsSearch = "nothing"
         static let failingSearch = "fail"
+        static let failingOnceSearch = "retry"
     }
+
+    private var hasFailedOnce = false
 
     func fetchShowsFromAPI(show: String) async throws -> [ShowSearchModel] {
         switch show {
         case Constants.noResultsSearch:
             return []
         case Constants.failingSearch:
+            throw TVMazeAPIServiceError.invalidResponse
+        case Constants.failingOnceSearch where !hasFailedOnce:
+            hasFailedOnce = true
             throw TVMazeAPIServiceError.invalidResponse
         default:
             return Self.shows

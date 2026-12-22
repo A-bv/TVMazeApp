@@ -12,6 +12,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let search = "show"
         static let noResultsSearch = "nothing"
         static let failingSearch = "fail"
+        static let failingOnceSearch = "retry"
         static let showName = "Northern Lights"
         static let addLabel = "Add to favorites"
         static let removeLabel = "Remove from favorites"
@@ -70,6 +71,18 @@ final class TVMazeAppUITests: XCTestCase {
         let app = launchedApp()
         search(Constants.failingSearch, in: app)
         XCTAssertTrue(app.staticTexts[Constants.errorTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testFailedSearchWorksWhenSubmittedAgain() {
+        let app = launchedApp()
+        search(Constants.failingOnceSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.errorTitle].waitForExistence(timeout: Constants.timeout))
+
+        app.searchFields.firstMatch.tap()
+        app.searchFields.firstMatch.typeText("\n")
+
+        XCTAssertTrue(app.staticTexts[Constants.showName].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor

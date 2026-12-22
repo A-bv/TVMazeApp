@@ -24,6 +24,7 @@ struct ShowSearchMainView: View {
 
     @State private var searchText = ""
     @State private var submittedSearch = ""
+    @State private var submitCount = 0
 
     var body: some View {
         NavigationStack {
@@ -35,8 +36,9 @@ struct ShowSearchMainView: View {
                     prompt: Constants.searchPrompt)
                 .onSubmit(of: .search) {
                     submittedSearch = searchText
+                    submitCount += 1
                 }
-                .task(id: submittedSearch) {
+                .task(id: submitCount) {
                     await viewModel.loadShows(entry: submittedSearch)
                 }
         }
