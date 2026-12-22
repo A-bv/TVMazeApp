@@ -117,6 +117,7 @@ Requires Xcode 26.5 or later. Open `TVMazeApp/TVMazeApp.xcodeproj`, run the app 
 - **Coverage:** the service, the ViewModel and the Transformer are tested with mocks, and the saved favorites with an in-memory database, all without internet.
 - **UI tests:** `XCUIAutomation` drives a test version of the app through search, favorites, empty results, errors and a retried search, and `performAccessibilityAudit` checks the search, detail and favorites screens. The test version injects a fake service, so the tests need no network and the app has no test code. They're written in XCTest because Swift Testing doesn't support UI tests.
 - **Real API data:** a JSON file recorded from the real API, with one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
+- **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
 
 ## License
 
