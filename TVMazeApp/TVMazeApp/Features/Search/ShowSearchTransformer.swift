@@ -12,6 +12,14 @@ struct ShowSearchTransformer {
         static let noSummaryMessage = String(localized: "No summary available.")
         static let noRatingMessage = String(localized: "N/A")
         static let unknownYear = String(localized: "Upcoming")
+        static let htmlEntities = [
+            (code: "&quot;", character: "\""),
+            (code: "&apos;", character: "'"),
+            (code: "&lt;", character: "<"),
+            (code: "&gt;", character: ">"),
+            (code: "&nbsp;", character: " "),
+            (code: "&amp;", character: "&"),
+        ]
     }
     
     func transform(_ models: [ShowSearchModel]) -> [ShowItemModel] {
@@ -61,6 +69,20 @@ struct ShowSearchTransformer {
         guard let htmlSummary else {
             return Constants.noSummaryMessage
         }
-        return htmlSummary.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+        let text = htmlSummary
+            .replacingOccurrences(of: "</p>\\s*<p[^>]*>", with: "\n\n", options: .regularExpression)
+            .replacingOccurrences(of: "<br\\s*/?>", with: "\n", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+        let summary = decodeEntities(text).trimmingCharacters(in: .whitespacesAndNewlines)
+        return summary.isEmpty ? Constants.noSummaryMessage : summary
+    }
+
+    private func decodeEntities(_ text: String) -> String {
+        let decodedNumbers = text.replacing(#/&#(\d+);/#) { match in
+            UInt32(match.1).flatMap(Unicode.Scalar.init).map { String(Character($0)) } ?? String(match.0)
+        }
+        return Constants.htmlEntities.reduce(decodedNumbers) { result, entity in
+            result.replacingOccurrences(of: entity.code, with: entity.character)
+        }
     }
 }

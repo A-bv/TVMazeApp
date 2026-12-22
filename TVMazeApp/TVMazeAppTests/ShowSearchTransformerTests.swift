@@ -36,6 +36,20 @@ struct ShowSearchTransformerTests {
         #expect(transformedShows.first?.websiteURL == URL(string: "www.maze-url.com"))
     }
 
+    @Test(arguments: [
+        ("<p>Tom &amp; Jerry&#39;s &quot;chase&quot;</p>", "Tom & Jerry's \"chase\""),
+        ("<p>First part.</p><p>Second part.</p>", "First part.\n\nSecond part."),
+        ("<p>One line.<br>Next line.</p>", "One line.\nNext line."),
+        ("<p></p>", String(localized: "No summary available.")),
+    ])
+    func transformer_withHTMLSummary_returnsPlainText(html: String, expected: String) {
+        let sut = makeSut()
+        let shows = FakeShowSearchData.makeShows(summary: html)
+        let transformedShows = sut.transform(shows)
+
+        #expect(transformedShows.first?.summary == expected)
+    }
+
     @Test func transformer_withUpcomingShow_usesDefaults() {
         let sut = makeSut()
         let shows = FakeShowSearchData.makeShows(isUpcoming: true)
