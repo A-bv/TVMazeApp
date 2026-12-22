@@ -17,7 +17,7 @@ struct FavoritesView: View {
     }
 
     @Environment(\.modelContext) private var context
-    @Query private var favorites: [SavedShowModel]
+    @Query(sort: \SavedShowModel.savedAt, order: .reverse) private var favorites: [SavedShowModel]
 
     var body: some View {
         NavigationStack {

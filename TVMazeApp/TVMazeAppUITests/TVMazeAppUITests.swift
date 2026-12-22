@@ -14,6 +14,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let failingSearch = "fail"
         static let failingOnceSearch = "retry"
         static let showName = "Northern Lights"
+        static let secondShowName = "Harbor Town"
         static let addLabel = "Add to favorites"
         static let removeLabel = "Remove from favorites"
         static let favoritesTab = "Favorites"
@@ -42,6 +43,22 @@ final class TVMazeAppUITests: XCTestCase {
         app.cells.firstMatch.swipeLeft()
         app.buttons[Constants.deleteLabel].firstMatch.tap()
         XCTAssertEqual(app.cells.count, 0)
+    }
+
+    @MainActor
+    func testFavoritesShowTheLastAddedFirst() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+        XCTAssertTrue(app.buttons[Constants.removeLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
+        app.buttons[Constants.addLabel].firstMatch.tap()
+
+        openTab(Constants.favoritesTab, in: app)
+
+        XCTAssertTrue(app.cells.element(boundBy: 1).waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.cells.firstMatch.staticTexts[Constants.secondShowName].exists)
     }
 
     @MainActor
