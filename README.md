@@ -25,13 +25,20 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking
 
 ## Architecture
 
-The app follows MVVM (Model, View, ViewModel). The code has three roles:
+The app follows MVVM (Model, View, ViewModel). The code has five layers:
 
-- **Models** are types that hold data, like a show with its name, poster and rating. The app has three kinds, one per layer: networking, domain and persistence models.
-- **Views** are what the user sees and taps, like a list of shows or a search bar. In SwiftUI, they update automatically when their data changes.
-- **The ViewModel** holds the logic behind a screen, like loading search results or handling an error. It gives the views what to display, and since it has no UI, it can be tested without one.
+- **Entry** starts the app: the App.
+- **Presentation** is what the user sees and taps: the Screens.
+  - e.g. a list of shows, a search bar.
+- **Logic** is the work behind a screen: its ViewModel, and the Transformer that shapes data. A ViewModel has no UI code, so tests run it directly. A screen without logic has no ViewModel.
+  - e.g. the search has one, to load results and handle an error. The detail screen has none.
+- **Persistence** saves data on the device: the Local store. A screen that saves and reads data uses it directly, with no ViewModel, because SwiftData handles that (the MV pattern, Model-View).
+  - e.g. the favorites.
+- **Networking** talks to the server: the Service fetches data, and the Session sends its requests. The Web API is the **Server**, outside the app.
 
-**SwiftData exception:** screens that save and read persisted data (e.g. the favorites here) use the local store directly, without a ViewModel, because SwiftData already handles that. This is the MV pattern (Model-View), and it's why the diagram has a direct arrow from the Screens to the Local store. A ViewModel is added only when there's extra logic.
+In MVVM terms, a Screen is the View, and the Models are the plain data that the layers pass to each other.
+
+- e.g. a show with its name, poster and rating. It has three Models: a networking model as the Web API sends it, a domain model as the Screens show it, and a persistence model as the Local store saves it.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -49,7 +56,7 @@ The app follows MVVM (Model, View, ViewModel). The code has three roles:
 
 | Role | Kind | Name |
 | --- | --- | --- |
-| Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com` |
+| Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com`, and its pictures, at `static.tvmaze.com` |
 
 The app uses no third-party library.
 
@@ -70,7 +77,7 @@ Why not another architecture:
 
 1. **Launch.** The *App* creates the search *ViewModel* and the *Local store*, and opens the first *Screen*.
 2. **Action.** When you search, the screen asks its *ViewModel* to load the results.
-   - e.g. `ShowSearchViewModel.loadShows`.
+   - e.g. `SearchViewModel.loadShows`.
 3. **Data.** The ViewModel asks the *Service*, which sends the request through the *Session* to the *Web API*. The *Transformer* shapes the answer for the screen.
    - e.g. `ShowSearchTransformer`.
 4. **Saving.** When you tap the heart, the screen saves or removes the show in the Local store.
@@ -78,7 +85,7 @@ Why not another architecture:
 5. **Next screen.** Tapping a card opens the show's detail screen.
    - e.g. a `NavigationLink` in the search results.
 
-### Views (UI)
+### Presentation
 
 - **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. The ViewModel is created once with `@State`, instead of the older `@StateObject`, and passed to the screen that uses it.
 - **Navigation:** screens open the next one themselves. Tapping a card follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
@@ -89,7 +96,7 @@ Why not another architecture:
 - **Localization (Xcode 15):** a String Catalog holds the app's text in English and French, instead of the older `.strings` files.
 - **Tabs (iOS 18):** each tab is declared with the new `Tab` API, instead of the older `.tabItem`.
 
-### ViewModel (logic)
+### Logic
 
 - **Observation (iOS 17):** marking the ViewModel `@Observable` lets the view observe its changes, with no extra code. It replaces the older `ObservableObject`, and the view still updates when it receives the ViewModel as a plain property.
 - **Concurrency (Xcode 26):** with the new `MainActor` default isolation, all code runs on the main thread, the one that updates the screen, unless marked otherwise. So the ViewModel needs no `@MainActor`, and the app passes Swift 6's strict concurrency checks.
