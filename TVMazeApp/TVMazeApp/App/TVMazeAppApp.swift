@@ -10,7 +10,7 @@ import SwiftData
 
 @main
 struct TVMazeAppApp: App {
-    @State private var searchViewModel = ShowSearchViewModel()
+    @State private var searchViewModel = SearchViewModel()
 
     var body: some Scene {
         WindowGroup {

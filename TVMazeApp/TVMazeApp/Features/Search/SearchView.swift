@@ -1,5 +1,5 @@
 //
-//  ShowSearchMainView.swift
+//  SearchView.swift
 //  TVMazeApp
 //
 //  Created by Alexandre Bevilacqua on 26.09.2026.
@@ -8,7 +8,7 @@
 import SwiftData
 import SwiftUI
 
-struct ShowSearchMainView: View {
+struct SearchView: View {
     private enum Constants {
         static let title = String(localized: "TV Shows")
         static let searchPrompt = String(localized: "Search a show")
@@ -22,7 +22,7 @@ struct ShowSearchMainView: View {
         static let emptyIcon = "tv"
     }
     
-    let viewModel: ShowSearchViewModel
+    let viewModel: SearchViewModel
 
     @State private var searchText = ""
     @State private var submittedSearch = ""
@@ -97,6 +97,6 @@ struct ShowSearchMainView: View {
 }
 
 #Preview {
-    ShowSearchMainView(viewModel: ShowSearchViewModel())
+    SearchView(viewModel: SearchViewModel())
         .modelContainer(for: SavedShowModel.self, inMemory: true)
 }

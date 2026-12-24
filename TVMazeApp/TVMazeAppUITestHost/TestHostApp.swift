@@ -10,7 +10,7 @@ import SwiftData
 
 @main
 struct TestHostApp: App {
-    @State private var searchViewModel = ShowSearchViewModel(service: FakeTVMazeAPIService())
+    @State private var searchViewModel = SearchViewModel(service: FakeTVMazeAPIService())
 
     var body: some Scene {
         WindowGroup {

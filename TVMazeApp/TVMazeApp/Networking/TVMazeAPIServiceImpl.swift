@@ -8,7 +8,7 @@
 import Foundation
 
 final class TVMazeAPIServiceImpl: TVMazeAPIService {
-    private enum Constant {
+    private enum Constants {
         static let successCode = 200
         static let searchEndpoint = "https://api.tvmaze.com/search/shows"
         static let searchQueryName = "q"
@@ -20,11 +20,11 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         self.session = session
     }
 
-    func fetchShowsFromAPI(show: String) async throws -> [ShowSearchModel] {
-        let url = try makeSearchURL(for: show)
+    func fetchShows(name: String) async throws -> [ShowSearchModel] {
+        let url = try makeSearchURL(for: name)
         let (data, response) = try await session.data(from: url)
         
-        guard let response = response as? HTTPURLResponse, response.statusCode == Constant.successCode else {
+        guard let response = response as? HTTPURLResponse, response.statusCode == Constants.successCode else {
             throw TVMazeAPIServiceError.invalidResponse
         }
         
@@ -35,10 +35,10 @@ final class TVMazeAPIServiceImpl: TVMazeAPIService {
         }
     }
 
-    private func makeSearchURL(for show: String) throws -> URL {
-        guard let endpoint = URL(string: Constant.searchEndpoint) else {
+    private func makeSearchURL(for name: String) throws -> URL {
+        guard let endpoint = URL(string: Constants.searchEndpoint) else {
             throw TVMazeAPIServiceError.invalidURL
         }
-        return endpoint.appending(queryItems: [URLQueryItem(name: Constant.searchQueryName, value: show)])
+        return endpoint.appending(queryItems: [URLQueryItem(name: Constants.searchQueryName, value: name)])
     }
 }

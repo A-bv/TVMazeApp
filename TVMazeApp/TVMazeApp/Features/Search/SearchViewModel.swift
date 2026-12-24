@@ -1,5 +1,5 @@
 //
-//  ShowSearchViewModel.swift
+//  SearchViewModel.swift
 //  TVMazeApp
 //
 //  Created by Alexandre Bevilacqua on 30.09.2026.
@@ -9,7 +9,7 @@ import Observation
 import Foundation
 
 @Observable
-final class ShowSearchViewModel {
+final class SearchViewModel {
 
     enum SearchState: Equatable {
         case idle
@@ -37,7 +37,7 @@ final class ShowSearchViewModel {
         if case .loaded(_, entry) = state { return }
         state = .loading
         do {
-            let results = try await service.fetchShowsFromAPI(show: entry)
+            let results = try await service.fetchShows(name: entry)
             if Task.isCancelled { return }
             state = .loaded(shows: transformer.transform(results), entry: entry)
         } catch {

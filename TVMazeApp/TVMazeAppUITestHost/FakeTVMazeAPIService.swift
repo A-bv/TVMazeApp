@@ -16,8 +16,8 @@ final class FakeTVMazeAPIService: TVMazeAPIService {
 
     private var hasFailedOnce = false
 
-    func fetchShowsFromAPI(show: String) async throws -> [ShowSearchModel] {
-        switch show {
+    func fetchShows(name: String) async throws -> [ShowSearchModel] {
+        switch name {
         case Constants.noResultsSearch:
             return []
         case Constants.failingSearch:
