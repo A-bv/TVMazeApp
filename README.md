@@ -18,7 +18,7 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking
 - Search shows from the [TVmaze API](https://www.tvmaze.com/api) by name and browse the results as poster cards.
 - Open a show for its full details and a link to its website.
 - Save favorites on device from any card or detail screen, and find them in their own tab, newest first.
-- Use the app in English or French.
+- Use the app in English or French. Show details, such as the summary, stay in English, as TVmaze sends them.
 
 ## Architecture
 
