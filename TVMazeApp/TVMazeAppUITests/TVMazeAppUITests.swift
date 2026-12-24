@@ -24,6 +24,13 @@ final class TVMazeAppUITests: XCTestCase {
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
         static let connectionErrorMessage = "Check your internet connection."
         static let retryTitle = "Try Again"
+        static let showYears = "2019 • Running"
+        static let showDetails = "Scripted • English"
+        static let showSummary = "A sample show for UI tests."
+        static let websiteTitle = "Website"
+        static let frenchTitle = "Séries TV"
+        static let frenchAddLabel = "Ajouter aux favoris"
+        static let frenchFavoritesTab = "Favoris"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
     }
@@ -88,6 +95,29 @@ final class TVMazeAppUITests: XCTestCase {
         showName.tap()
 
         XCTAssertTrue(app.descendants(matching: .any)[Constants.creditTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testShowDetailShowsTheShow() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let showName = app.staticTexts[Constants.showName].firstMatch
+        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
+        showName.tap()
+
+        XCTAssertTrue(app.staticTexts[Constants.showDetails].waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.staticTexts[Constants.showYears].exists)
+        XCTAssertTrue(app.staticTexts[Constants.showSummary].exists)
+        XCTAssertTrue(app.descendants(matching: .any)[Constants.websiteTitle].exists)
+    }
+
+    @MainActor
+    func testAppIsTranslatedInFrench() {
+        let app = launchedApp(language: "fr", locale: "fr_FR")
+        XCTAssertTrue(app.navigationBars[Constants.frenchTitle].waitForExistence(timeout: Constants.timeout))
+        search(Constants.search, in: app)
+        XCTAssertTrue(app.buttons[Constants.frenchAddLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.tabBars.buttons[Constants.frenchFavoritesTab].exists)
     }
 
     @MainActor
@@ -166,9 +196,9 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
-    private func launchedApp() -> XCUIApplication {
+    private func launchedApp(language: String = "en", locale: String = "en_US") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launch()
         return app
     }

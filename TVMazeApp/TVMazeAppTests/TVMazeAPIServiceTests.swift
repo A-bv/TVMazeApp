@@ -38,6 +38,14 @@ struct TVMazeAPIServiceTests {
         }
     }
     
+    @Test func service_whenConnectionFails_throwsTheConnectionError() async {
+        let mockedSession = MockedURLSession(fakeData: Data(), statusCode: 200, error: URLError(.notConnectedToInternet))
+        let sut = makeSut(session: mockedSession)
+        await #expect(throws: URLError(.notConnectedToInternet)) {
+            try await sut.fetchShowsFromAPI(show: "girls")
+        }
+    }
+
     @Test func service_whenRealGirlsResponse_decodesAllShows() async throws {
         let bundle = Bundle(for: MockedURLSession.self)
         
@@ -80,15 +88,18 @@ extension TVMazeAPIServiceTests {
 private final class MockedURLSession: DataSession {
     private let fakeData: Data
     private let statusCode: Int
+    private let error: Error?
     private(set) var requestedURL: URL?
 
-    init(fakeData: Data, statusCode: Int) {
+    init(fakeData: Data, statusCode: Int, error: Error? = nil) {
         self.fakeData = fakeData
         self.statusCode = statusCode
+        self.error = error
     }
 
     func data(from url: URL) async throws -> (Data, URLResponse) {
         requestedURL = url
+        if let error { throw error }
         guard let fakeResponse: URLResponse = HTTPURLResponse(
             url: url,
             statusCode: statusCode,
