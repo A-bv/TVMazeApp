@@ -11,6 +11,9 @@ import SwiftData
 struct FavoritesView: View {
     private enum Constants {
         static let title = String(localized: "Favorites")
+        static let emptyTitle = String(localized: "No favorites yet")
+        static let emptyMessage = String(localized: "Tap the heart on a show to keep it here.")
+        static let emptyIcon = "heart"
         static let thumbnailWidth: CGFloat = 50
         static let thumbnailHeight: CGFloat = 75
         static let thumbnailCornerRadius: CGFloat = 8
@@ -41,6 +44,14 @@ struct FavoritesView: View {
                     for index in offsets {
                         context.delete(favorites[index])
                     }
+                }
+            }
+            .overlay {
+                if favorites.isEmpty {
+                    ContentUnavailableView(
+                        Constants.emptyTitle,
+                        systemImage: Constants.emptyIcon,
+                        description: Text(Constants.emptyMessage))
                 }
             }
             .navigationTitle(Constants.title)

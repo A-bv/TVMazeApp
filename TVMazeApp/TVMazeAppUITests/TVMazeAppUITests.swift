@@ -18,6 +18,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let addLabel = "Add to favorites"
         static let removeLabel = "Remove from favorites"
         static let favoritesTab = "Favorites"
+        static let noFavoritesTitle = "No favorites yet"
         static let deleteLabel = "Delete"
         static let noResultsTitle = "No Results for “nothing”"
         static let errorTitle = "Something went wrong"
@@ -53,6 +54,7 @@ final class TVMazeAppUITests: XCTestCase {
         app.cells.firstMatch.swipeLeft()
         app.buttons[Constants.deleteLabel].firstMatch.tap()
         XCTAssertEqual(app.cells.count, 0)
+        XCTAssertTrue(app.staticTexts[Constants.noFavoritesTitle].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor

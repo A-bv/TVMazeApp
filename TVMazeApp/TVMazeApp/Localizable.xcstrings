@@ -63,6 +63,26 @@
         }
       }
     },
+    "No favorites yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun favori pour l’instant"
+          }
+        }
+      }
+    },
+    "Tap the heart on a show to keep it here." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le cœur d’une série pour la garder ici."
+          }
+        }
+      }
+    },
     "Add to favorites" : {
       "localizations" : {
         "fr" : {
