@@ -17,17 +17,20 @@ struct ShowDetailView: View {
         static let creditURL = URL(string: "https://www.tvmaze.com")
         static let cornerRadius: CGFloat = 16
         static let posterAspectRatio: CGFloat = 2 / 3
+        static let wideScreenPosterHeight: CGFloat = 480
     }
     
     let show: ShowItemModel
-    
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
                 PosterView(url: show.largePosterURL)
                     .aspectRatio(Constants.posterAspectRatio, contentMode: .fit)
-                    .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: Constants.cornerRadius))
+                    .frame(maxWidth: .infinity, maxHeight: horizontalSizeClass == .regular ? Constants.wideScreenPosterHeight : nil)
                 
                 HStack {
                     Text(show.name).font(.title.bold())
