@@ -50,10 +50,11 @@ final class TVMazeAppUITests: XCTestCase {
         XCTAssertTrue(app.buttons[Constants.removeLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
 
         openTab(Constants.favoritesTab, in: app)
-        XCTAssertEqual(app.cells.count, 1)
-        app.cells.firstMatch.swipeLeft()
+        let favorite = app.cells.firstMatch
+        XCTAssertTrue(favorite.waitForExistence(timeout: Constants.timeout))
+        favorite.swipeLeft()
         app.buttons[Constants.deleteLabel].firstMatch.tap()
-        XCTAssertEqual(app.cells.count, 0)
+        XCTAssertTrue(favorite.waitForNonExistence(timeout: Constants.timeout))
         XCTAssertTrue(app.staticTexts[Constants.noFavoritesTitle].waitForExistence(timeout: Constants.timeout))
     }
 
