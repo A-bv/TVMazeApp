@@ -94,7 +94,7 @@
   <rect class="card" x="568" y="682" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c5" x="568" y="685" width="4" height="90" rx="2"/>
   <text class="nm" x="584" y="704">Session</text>
-  <text class="ds" x="584" y="724">Sends the requests. Tests give a fake one.</text>
+  <text class="ds" x="584" y="724">Sends requests and returns the answers.</text>
   <rect class="pill p-kp" x="584" y="733.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="745" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="745">URLSession</text>
   <rect class="pill p-kb" x="584" y="753.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="765" textLength="36.5">FILES</text><text class="tn" x="642.5" y="765">Networking/NameSession.swift</text>
   <rect class="card" x="568" y="862" width="324" height="76" rx="10" filter="url(#sh)"/>
