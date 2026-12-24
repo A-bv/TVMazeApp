@@ -13,6 +13,8 @@ struct ShowDetailView: View {
         static let ratingAccessibilityLabel = String(localized: "Rating")
         static let websiteTitle = String(localized: "Website")
         static let updatedTitle = String(localized: "Last updated:")
+        static let creditTitle = String(localized: "Data from TVmaze (CC BY-SA)")
+        static let creditURL = URL(string: "https://www.tvmaze.com")
         static let cornerRadius: CGFloat = 16
         static let posterAspectRatio: CGFloat = 2 / 3
     }
@@ -51,6 +53,10 @@ struct ShowDetailView: View {
                 Text("\(Constants.updatedTitle) \(show.lastUpdated.formatted(date: .abbreviated, time: .omitted))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+
+                if let url = Constants.creditURL {
+                    Link(Constants.creditTitle, destination: url)
+                }
             }
             .padding()
         }

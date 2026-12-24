@@ -121,4 +121,4 @@ Requires Xcode 26.5 or later. Open `TVMazeApp/TVMazeApp.xcodeproj`, run the app 
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The code is under the MIT license. See [LICENSE](LICENSE). The show data comes from [TVmaze](https://www.tvmaze.com) under CC BY-SA, and the detail screen credits it.

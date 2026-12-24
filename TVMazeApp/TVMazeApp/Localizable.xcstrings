@@ -23,6 +23,16 @@
         }
       }
     },
+    "Data from TVmaze (CC BY-SA)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de TVmaze (CC BY-SA)"
+          }
+        }
+      }
+    },
     "Add to favorites" : {
       "localizations" : {
         "fr" : {

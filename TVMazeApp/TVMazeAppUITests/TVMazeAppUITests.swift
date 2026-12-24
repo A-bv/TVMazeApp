@@ -21,6 +21,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let deleteLabel = "Delete"
         static let noResultsTitle = "No Results for “nothing”"
         static let errorTitle = "Something went wrong"
+        static let creditTitle = "Data from TVmaze (CC BY-SA)"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
     }
@@ -74,6 +75,17 @@ final class TVMazeAppUITests: XCTestCase {
 
         XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
         XCTAssertFalse(app.activityIndicators.firstMatch.exists)
+    }
+
+    @MainActor
+    func testShowDetailCreditsTVmaze() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let showName = app.staticTexts[Constants.showName].firstMatch
+        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
+        showName.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)[Constants.creditTitle].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
