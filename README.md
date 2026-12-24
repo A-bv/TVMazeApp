@@ -1,10 +1,13 @@
 # TVMazeApp
 
-TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking, local storage, tests, accessibility and localization), built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
+**Search TV shows, read their details, and keep favorites on device.**
 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![iOS 26.5+](https://img.shields.io/badge/iOS-26.5%2B-007AFF?logo=apple&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-8E44AD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+
+TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking, local storage, tests, accessibility and localization), built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
 
 <p align="center">
   <img src="docs/screenshots/search.png" width="190" alt="Search results for “stranger” shown as a horizontal carousel of poster cards">
@@ -109,7 +112,22 @@ Why not another architecture:
 
 ## Build & run
 
-Requires Xcode 26.5 or later. Open `TVMazeApp/TVMazeApp.xcodeproj`, run the app with **⌘R** and the tests with **⌘U**.
+Requires Xcode 26.5 or later.
+
+```sh
+git clone https://github.com/A-bv/TVMazeApp.git
+cd TVMazeApp
+open TVMazeApp/TVMazeApp.xcodeproj
+```
+
+Press **⌘R** to run the app and **⌘U** to run the tests, or from the terminal:
+
+```sh
+xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by `xcrun simctl list devices available`.
 
 ## Tests
 
@@ -118,6 +136,10 @@ Requires Xcode 26.5 or later. Open `TVMazeApp/TVMazeApp.xcodeproj`, run the app 
 - **UI tests:** `XCUIAutomation` drives a test version of the app through search, favorites, show details, empty results, errors, retried searches and French, and `performAccessibilityAudit` checks the search, detail and favorites screens. Contrast is not checked on the detail screen, where iOS 26 fades text under the tab bar. The test version injects a fake service, so the tests need no network and the app has no test code. They're written in XCTest because Swift Testing doesn't support UI tests.
 - **Real API data:** a JSON file recorded from the real API, with one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
 - **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
+
+## Author
+
+Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4).
 
 ## License
 
