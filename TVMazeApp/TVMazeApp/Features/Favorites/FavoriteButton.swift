@@ -23,8 +23,14 @@ struct FavoriteButton: View {
     @Environment(\.modelContext) private var context
     @Query private var favorites: [SavedShowModel]
 
+    init(show: ShowItemModel) {
+        self.show = show
+        let id = show.id
+        _favorites = Query(filter: #Predicate { $0.id == id })
+    }
+
     var body: some View {
-        let saved = favorites.first(where: { $0.id == show.id })
+        let saved = favorites.first
 
         Button {
             if let saved {
