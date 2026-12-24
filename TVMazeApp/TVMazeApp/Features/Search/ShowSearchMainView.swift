@@ -71,25 +71,27 @@ struct ShowSearchMainView: View {
         case .loaded(let shows, let entry) where shows.isEmpty:
             ContentUnavailableView.search(text: entry)
         case .loaded(let shows, _):
-            ScrollView(.horizontal) {
-                LazyHStack(alignment: .top) {
-                    ForEach(shows) { show in
-                        NavigationLink {
-                            ShowDetailView(show: show)
-                        } label: {
-                            CardView(show: show)
-                        }
-                        .buttonStyle(.plain)
-                        .overlay(alignment: .topTrailing) {
-                            FavoriteButton(show: show)
-                                .glassEffect(.regular.interactive(), in: .circle)
-                                .padding()
+            ScrollView {
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top) {
+                        ForEach(shows) { show in
+                            NavigationLink {
+                                ShowDetailView(show: show)
+                            } label: {
+                                CardView(show: show)
+                            }
+                            .buttonStyle(.plain)
+                            .overlay(alignment: .topTrailing) {
+                                FavoriteButton(show: show)
+                                    .glassEffect(.regular.interactive(), in: .circle)
+                                    .padding()
+                            }
                         }
                     }
+                    .padding()
                 }
-                .padding()
             }
-            .frame(maxHeight: .infinity, alignment: .top)
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 }

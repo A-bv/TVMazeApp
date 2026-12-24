@@ -121,6 +121,20 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    func testWholeCardCanBeReachedInLandscape() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let years = app.staticTexts[Constants.showYears].firstMatch
+        XCTAssertTrue(years.waitForExistence(timeout: Constants.timeout))
+
+        app.scrollViews.firstMatch.swipeUp()
+
+        XCTAssertTrue(years.isHittable)
+    }
+
+    @MainActor
     func testSearchWithNoResultsShowsNoResults() {
         let app = launchedApp()
         search(Constants.noResultsSearch, in: app)

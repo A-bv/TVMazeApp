@@ -24,7 +24,9 @@ struct CardView: View {
                 .frame(width: Constants.posterWidth, height: Constants.posterHeight)
                 .clipShape(.rect(cornerRadius: Constants.cornerRadius))
             
-            Text(show.name).font(.headline)
+            Text(show.name)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
             Text("\(show.yearsText) • \(show.status)")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
