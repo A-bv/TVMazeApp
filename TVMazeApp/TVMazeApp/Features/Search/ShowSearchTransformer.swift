@@ -44,7 +44,7 @@ struct ShowSearchTransformer {
         guard let startYear = start?.split(separator: "-").first else {
             return nil
         }
-        guard let endYear = end?.split(separator: "-").first else {
+        guard let endYear = end?.split(separator: "-").first, endYear != startYear else {
             return String(startYear)
         }
         return "\(startYear) – \(endYear)"

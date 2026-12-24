@@ -50,6 +50,14 @@ struct ShowSearchTransformerTests {
         #expect(transformedShows.first?.summary == expected)
     }
 
+    @Test func transformer_withShowEndedTheSameYear_showsOneYear() {
+        let sut = makeSut()
+        let shows = FakeShowSearchData.makeShows(ended: "2021-12-20")
+        let transformedShows = sut.transform(shows)
+
+        #expect(transformedShows.first?.years == "2021")
+    }
+
     @Test func transformer_withUpcomingShow_usesDefaults() {
         let sut = makeSut()
         let shows = FakeShowSearchData.makeShows(isUpcoming: true)
