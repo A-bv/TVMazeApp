@@ -24,7 +24,7 @@ final class FakeTVMazeAPIService: TVMazeAPIService {
             throw TVMazeAPIServiceError.invalidResponse
         case Constants.failingOnceSearch where !hasFailedOnce:
             hasFailedOnce = true
-            throw TVMazeAPIServiceError.invalidResponse
+            throw URLError(.notConnectedToInternet)
         default:
             return Self.shows
         }

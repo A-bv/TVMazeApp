@@ -29,13 +29,21 @@ struct ShowSearchViewModelTests {
         #expect(sut.state == .loaded(shows: [], entry: "unknown show"))
     }
 
-    @Test func viewModel_whenSearchFails_isFailed() async {
+    @Test func viewModel_whenConnectionFails_isFailedWithConnection() async {
+        let sut = makeSut(service: MockTVMazeAPIService(mockedShows: [], error: URLError(.notConnectedToInternet)))
+
+        await sut.loadShows(entry: "girls")
+
+        #expect(sut.state == .failed(.connection))
+    }
+
+    @Test func viewModel_whenServiceFails_isFailedWithService() async {
         let service = MockTVMazeAPIService(mockedShows: [], error: TVMazeAPIServiceError.invalidResponse)
         let sut = makeSut(service: service)
 
         await sut.loadShows(entry: "girls")
 
-        #expect(sut.state == .failed)
+        #expect(sut.state == .failed(.service))
     }
 
     @Test func viewModel_whenEntryIsEmpty_doesNotSearch() async {

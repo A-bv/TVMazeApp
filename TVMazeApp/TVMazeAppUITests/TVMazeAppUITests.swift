@@ -22,6 +22,8 @@ final class TVMazeAppUITests: XCTestCase {
         static let noResultsTitle = "No Results for “nothing”"
         static let errorTitle = "Something went wrong"
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
+        static let connectionErrorMessage = "Check your internet connection."
+        static let retryTitle = "Try Again"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
     }
@@ -110,6 +112,17 @@ final class TVMazeAppUITests: XCTestCase {
 
         app.searchFields.firstMatch.tap()
         app.searchFields.firstMatch.typeText("\n")
+
+        XCTAssertTrue(app.staticTexts[Constants.showName].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testConnectionFailureCanBeRetried() {
+        let app = launchedApp()
+        search(Constants.failingOnceSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.connectionErrorMessage].waitForExistence(timeout: Constants.timeout))
+
+        app.buttons[Constants.retryTitle].tap()
 
         XCTAssertTrue(app.staticTexts[Constants.showName].waitForExistence(timeout: Constants.timeout))
     }

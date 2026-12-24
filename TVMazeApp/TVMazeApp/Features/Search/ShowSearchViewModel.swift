@@ -15,7 +15,12 @@ final class ShowSearchViewModel {
         case idle
         case loading
         case loaded(shows: [ShowItemModel], entry: String)
-        case failed
+        case failed(SearchFailure)
+    }
+
+    enum SearchFailure {
+        case connection
+        case service
     }
 
     private let service: TVMazeAPIService
@@ -37,7 +42,7 @@ final class ShowSearchViewModel {
             state = .loaded(shows: transformer.transform(results), entry: entry)
         } catch {
             if Task.isCancelled { return }
-            state = .failed
+            state = .failed(error is URLError ? .connection : .service)
         }
     }
 }

@@ -13,8 +13,10 @@ struct ShowSearchMainView: View {
         static let title = String(localized: "TV Shows")
         static let searchPrompt = String(localized: "Search a show")
         static let errorTitle = String(localized: "Something went wrong")
-        static let errorMessage = String(localized: "Try a different search.")
+        static let connectionErrorMessage = String(localized: "Check your internet connection.")
+        static let serviceErrorMessage = String(localized: "TVmaze can't answer right now.")
         static let errorIcon = "exclamationmark.triangle"
+        static let retryTitle = String(localized: "Try Again")
         static let emptyTitle = String(localized: "Search for a show")
         static let emptyMessage = String(localized: "Type a show's name and press Search.")
         static let emptyIcon = "tv"
@@ -52,11 +54,17 @@ struct ShowSearchMainView: View {
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
                 description: Text(Constants.emptyMessage))
-        case .failed:
-            ContentUnavailableView(
-                Constants.errorTitle,
-                systemImage: Constants.errorIcon,
-                description: Text(Constants.errorMessage))
+        case .failed(let failure):
+            ContentUnavailableView {
+                Label(Constants.errorTitle, systemImage: Constants.errorIcon)
+            } description: {
+                Text(failure == .connection ? Constants.connectionErrorMessage : Constants.serviceErrorMessage)
+            } actions: {
+                Button(Constants.retryTitle) {
+                    submitCount += 1
+                }
+                .buttonStyle(.glassProminent)
+            }
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
