@@ -9,9 +9,6 @@ import Foundation
 
 struct ShowSearchTransformer {
     private enum Constants {
-        static let noSummaryMessage = String(localized: "No summary available.")
-        static let noRatingMessage = String(localized: "N/A")
-        static let unknownYear = String(localized: "Upcoming")
         static let htmlEntities = [
             (code: "&quot;", character: "\""),
             (code: "&apos;", character: "'"),
@@ -43,9 +40,9 @@ struct ShowSearchTransformer {
         }
     }
     
-    private func buildTimeRange(start: String?, end: String?) -> String {
+    private func buildTimeRange(start: String?, end: String?) -> String? {
         guard let startYear = start?.split(separator: "-").first else {
-            return Constants.unknownYear
+            return nil
         }
         guard let endYear = end?.split(separator: "-").first else {
             return String(startYear)
@@ -58,23 +55,19 @@ struct ShowSearchTransformer {
         return URL(string: string)
     }
     
-    private func formatRating(rating: Double?) -> String {
-        guard let rating else {
-            return Constants.noRatingMessage
-        }
+    private func formatRating(rating: Double?) -> String? {
+        guard let rating else { return nil }
         return String(format: "%.1f", rating)
     }
     
-    private func cleanSummary(htmlSummary: String?) -> String {
-        guard let htmlSummary else {
-            return Constants.noSummaryMessage
-        }
+    private func cleanSummary(htmlSummary: String?) -> String? {
+        guard let htmlSummary else { return nil }
         let text = htmlSummary
             .replacingOccurrences(of: "</p>\\s*<p[^>]*>", with: "\n\n", options: .regularExpression)
             .replacingOccurrences(of: "<br\\s*/?>", with: "\n", options: [.regularExpression, .caseInsensitive])
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
         let summary = decodeEntities(text).trimmingCharacters(in: .whitespacesAndNewlines)
-        return summary.isEmpty ? Constants.noSummaryMessage : summary
+        return summary.isEmpty ? nil : summary
     }
 
     private func decodeEntities(_ text: String) -> String {

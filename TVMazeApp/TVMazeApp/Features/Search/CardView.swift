@@ -25,12 +25,12 @@ struct CardView: View {
                 .clipShape(.rect(cornerRadius: Constants.cornerRadius))
             
             Text(show.name).font(.headline)
-            Text("\(show.years) • \(show.status)")
+            Text("\(show.yearsText) • \(show.status)")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Label(show.rating, systemImage: Constants.ratingIcon)
+            Label(show.ratingText, systemImage: Constants.ratingIcon)
                 .glassEffect()
-                .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.rating)")
+                .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.ratingText)")
         }
         .frame(width: Constants.posterWidth)
     }

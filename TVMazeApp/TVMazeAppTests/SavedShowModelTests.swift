@@ -5,6 +5,7 @@
 //  Created by Alexandre Bevilacqua on 03.11.2026.
 //
 
+import Foundation
 import SwiftData
 import Testing
 @testable import TVMazeApp
@@ -40,6 +41,19 @@ struct SavedShowModelTests {
         try context.save()
 
         #expect(try context.fetchCount(FetchDescriptor<SavedShowModel>()) == 1)
+    }
+
+    @Test func savedShow_withMissingData_savesNoPlaceholder() throws {
+        let shows = FakeShowSearchData.makeShows(withNilValues: true, isUpcoming: true)
+        let show = try #require(ShowSearchTransformer().transform(shows).first)
+        let savedShow = SavedShowModel(from: show)
+
+        #expect(savedShow.years == nil)
+        #expect(savedShow.rating == nil)
+        #expect(savedShow.summary == nil)
+        #expect(savedShow.showItem.yearsText == String(localized: "Upcoming"))
+        #expect(savedShow.showItem.ratingText == String(localized: "N/A"))
+        #expect(savedShow.showItem.summaryText == String(localized: "No summary available."))
     }
 }
 

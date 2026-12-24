@@ -13,12 +13,12 @@ final class SavedShowModel {
     @Attribute(.unique) var id: Int
     var name: String
     var posterURL: URL?
-    var years: String
+    var years: String?
     var status: String
     var genres: String
-    var rating: String
+    var rating: String?
     var largePosterURL: URL?
-    var summary: String
+    var summary: String?
     var type: String
     var language: String?
     var websiteURL: URL?

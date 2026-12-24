@@ -32,7 +32,7 @@ struct FavoritesView: View {
                                 .clipShape(.rect(cornerRadius: Constants.thumbnailCornerRadius))
                             VStack(alignment: .leading) {
                                 Text(favorite.name).font(.headline)
-                                Text(favorite.years).foregroundStyle(.secondary)
+                                Text(favorite.showItem.yearsText).foregroundStyle(.secondary)
                             }
                         }
                     }

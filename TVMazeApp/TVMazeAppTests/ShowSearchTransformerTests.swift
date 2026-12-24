@@ -31,8 +31,8 @@ struct ShowSearchTransformerTests {
         let transformedShows = sut.transform(shows)
         
         #expect(transformedShows.first?.years == "2021")
-        #expect(transformedShows.first?.rating == String(localized: "N/A"))
-        #expect(transformedShows.first?.summary == String(localized: "No summary available."))
+        #expect(transformedShows.first?.rating == nil)
+        #expect(transformedShows.first?.summary == nil)
         #expect(transformedShows.first?.websiteURL == URL(string: "www.maze-url.com"))
     }
 
@@ -40,9 +40,9 @@ struct ShowSearchTransformerTests {
         ("<p>Tom &amp; Jerry&#39;s &quot;chase&quot;</p>", "Tom & Jerry's \"chase\""),
         ("<p>First part.</p><p>Second part.</p>", "First part.\n\nSecond part."),
         ("<p>One line.<br>Next line.</p>", "One line.\nNext line."),
-        ("<p></p>", String(localized: "No summary available.")),
+        ("<p></p>", nil),
     ])
-    func transformer_withHTMLSummary_returnsPlainText(html: String, expected: String) {
+    func transformer_withHTMLSummary_returnsPlainText(html: String, expected: String?) {
         let sut = makeSut()
         let shows = FakeShowSearchData.makeShows(summary: html)
         let transformedShows = sut.transform(shows)
@@ -55,7 +55,7 @@ struct ShowSearchTransformerTests {
         let shows = FakeShowSearchData.makeShows(isUpcoming: true)
         let transformedShows = sut.transform(shows)
 
-        #expect(transformedShows.first?.years == String(localized: "Upcoming"))
+        #expect(transformedShows.first?.years == nil)
         #expect(transformedShows.first?.posterURL == nil)
         #expect(transformedShows.first?.largePosterURL == nil)
         #expect(transformedShows.first?.language == "")

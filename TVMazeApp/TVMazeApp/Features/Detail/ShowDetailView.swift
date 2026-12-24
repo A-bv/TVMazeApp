@@ -32,18 +32,18 @@ struct ShowDetailView: View {
                 HStack {
                     Text(show.name).font(.title.bold())
                     Spacer()
-                    Label(show.rating, systemImage: Constants.ratingIcon)
+                    Label(show.ratingText, systemImage: Constants.ratingIcon)
                         .glassEffect()
-                        .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.rating)")
+                        .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.ratingText)")
                     FavoriteButton(show: show)
                         .glassEffect()
                 }
                 
-                Text("\(show.years) • \(show.status)").foregroundStyle(.secondary)
+                Text("\(show.yearsText) • \(show.status)").foregroundStyle(.secondary)
                 Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • ")).foregroundStyle(.secondary)
                 Text(show.genres).foregroundStyle(.secondary)
                 Spacer()
-                Text(show.summary)
+                Text(show.summaryText)
                 
                 if let url = show.websiteURL {
                     Link(Constants.websiteTitle, destination: url)
