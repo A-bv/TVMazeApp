@@ -16,7 +16,7 @@ struct SearchView: View {
         static let connectionErrorMessage = String(localized: "Check your internet connection.")
         static let serviceErrorMessage = String(localized: "TVmaze can't answer right now.")
         static let errorIcon = "exclamationmark.triangle"
-        static let retryTitle = String(localized: "Try Again")
+        static let retryTitle = String(localized: "Try again")
         static let emptyTitle = String(localized: "Search for a show")
         static let emptyMessage = String(localized: "Type a show's name and press Search.")
         static let emptyIcon = "tv"

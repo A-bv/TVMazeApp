@@ -24,7 +24,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let errorTitle = "Something went wrong"
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
         static let connectionErrorMessage = "Check your internet connection."
-        static let retryTitle = "Try Again"
+        static let retryTitle = "Try again"
         static let showYears = "2019 • Running"
         static let showDetails = "Scripted • English"
         static let showSummary = "A sample show for UI tests."
