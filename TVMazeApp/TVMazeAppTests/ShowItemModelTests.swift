@@ -18,6 +18,12 @@ struct ShowItemModelTests {
         #expect(show.englishDetails == "2021 – 2022, status, type, language, genres")
     }
 
+    @Test func show_whenItHasARating_showsItInTheRegionsFormat() throws {
+        let show = try #require(ShowSearchTransformer().transform(FakeShowSearchData.makeShows()).first)
+        #expect(show.ratingText == 5.4.formatted(.number.precision(.fractionLength(1))))
+        #expect(show.englishCard.hasSuffix("Rating 5.4"))
+    }
+
     @Test func show_whenDataIsMissing_saysItWithoutEmptyParts() throws {
         let shows = FakeShowSearchData.makeShows(withNilValues: true, isUpcoming: true)
         let show = try #require(ShowSearchTransformer().transform(shows).first)

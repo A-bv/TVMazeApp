@@ -31,15 +31,18 @@ struct ShowItemModel: Identifiable, Equatable {
     let lastUpdated: Date
 
     var yearsText: String { years ?? String(localized: Constants.unknownYears) }
-    var ratingText: String { rating ?? Constants.noRating }
+    var ratingText: String { localRating ?? Constants.noRating }
     var summaryText: String { summary ?? Constants.noSummary }
 
-    var spokenRating: String { "\(String(localized: Constants.ratingTitle)) \(rating ?? String(localized: Constants.spokenNoRating))" }
+    var spokenRating: String { "\(String(localized: Constants.ratingTitle)) \(localRating ?? String(localized: Constants.spokenNoRating))" }
 
     var englishCard: String { spoken([name, englishYears, status, englishRating]) }
     var englishRow: String { spoken([name, englishYears]) }
     var englishDetails: String { spoken([englishYears, status, type, language, genres]) }
 
+    private var localRating: String? {
+        rating.flatMap(Double.init)?.formatted(.number.precision(.fractionLength(1)))
+    }
     private var englishYears: String { years ?? Constants.unknownYears.inEnglish }
     private var englishRating: String {
         "\(Constants.ratingTitle.inEnglish) \(rating ?? Constants.spokenNoRating.inEnglish)"

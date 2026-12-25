@@ -31,6 +31,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let showSummary = "A sample show for UI tests."
         static let websiteTitle = "Website"
         static let frenchTitle = "Séries TV"
+        static let frenchRating = "Note 8,1"
         static let frenchFavoritesTab = "Favoris"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
@@ -122,6 +123,8 @@ final class TVMazeAppUITests: XCTestCase {
         search(Constants.search, in: app)
         XCTAssertTrue(app.buttons[Constants.addLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
         XCTAssertTrue(app.tabBars.buttons[Constants.frenchFavoritesTab].exists)
+        app.buttons[Constants.showCard].tap()
+        XCTAssertTrue(app.descendants(matching: .any)[Constants.frenchRating].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
