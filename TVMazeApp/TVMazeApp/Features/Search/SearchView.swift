@@ -65,11 +65,13 @@ struct SearchView: View {
                 }
                 .buttonStyle(.glassProminent)
             }
+            .accessibilityElement(children: .contain)
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let shows, let entry) where shows.isEmpty:
             ContentUnavailableView.search(text: entry)
+                .accessibilityElement(children: .contain)
         case .loaded(let shows, _):
             ScrollView {
                 ScrollView(.horizontal) {
@@ -93,6 +95,7 @@ struct SearchView: View {
                 }
             }
             .scrollBounceBehavior(.basedOnSize)
+            .accessibilityElement(children: .contain)
         }
     }
 }

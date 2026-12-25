@@ -18,7 +18,7 @@ struct ShowDetailView: View {
         static let posterAspectRatio: CGFloat = 2 / 3
         static let wideScreenPosterHeight: CGFloat = 480
     }
-    
+
     let show: ShowItemModel
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -30,41 +30,51 @@ struct ShowDetailView: View {
                     .aspectRatio(Constants.posterAspectRatio, contentMode: .fit)
                     .clipShape(.rect(cornerRadius: Constants.cornerRadius))
                     .frame(maxWidth: .infinity, maxHeight: horizontalSizeClass == .regular ? Constants.wideScreenPosterHeight : nil)
-                
-                HStack {
-                    Text(show.name).font(.title.bold())
-                    Spacer()
-                    Label(show.ratingText, systemImage: Constants.ratingIcon)
-                        .glassEffect()
-                        .accessibilityLabel(show.spokenRating)
-                    FavoriteButton(show: show)
-                        .glassEffect()
-                }
-                
+
                 VStack(alignment: .leading) {
-                    Text("\(show.yearsText) • \(show.status)")
-                    Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • "))
-                    Text(show.genres)
+                    HStack {
+                        Text(show.name)
+                            .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Spacer()
+                        Label(show.ratingText, systemImage: Constants.ratingIcon)
+                            .glassEffect()
+                            .accessibilityLabel(show.spokenRating)
+                        FavoriteButton(show: show)
+                            .glassEffect()
+                    }
+
+                    VStack(alignment: .leading) {
+                        Text("\(show.yearsText) • \(show.status)")
+                        Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • "))
+                        Text(show.genres)
+                    }
+                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(show.spokenDetails)
+                    .accessibilityAddTraits(.isStaticText)
                 }
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(show.spokenDetails)
-                .accessibilityAddTraits(.isStaticText)
+                .accessibilityElement(children: .contain)
+
                 Spacer()
                 Text(show.summaryText)
-                
-                if let url = show.websiteURL {
-                    Link(Constants.websiteTitle, destination: url)
-                        .buttonStyle(.glassProminent)
-                }
-                
-                Text("\(Constants.updatedTitle) \(show.lastUpdated.formatted(date: .abbreviated, time: .omitted))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .contain)
 
-                if let url = Constants.creditURL {
-                    Link(Constants.creditTitle, destination: url)
+                VStack(alignment: .leading) {
+                    if let url = show.websiteURL {
+                        Link(Constants.websiteTitle, destination: url)
+                            .buttonStyle(.glassProminent)
+                    }
+
+                    Text("\(Constants.updatedTitle) \(show.lastUpdated.formatted(date: .abbreviated, time: .omitted))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                    if let url = Constants.creditURL {
+                        Link(Constants.creditTitle, destination: url)
+                    }
                 }
+                .accessibilityElement(children: .contain)
             }
             .padding()
         }
