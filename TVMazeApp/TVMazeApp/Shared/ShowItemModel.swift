@@ -9,10 +9,10 @@ import Foundation
 
 struct ShowItemModel: Identifiable, Equatable {
     private enum Constants {
-        static let unknownYears = String(localized: "Upcoming")
+        static let unknownYears: LocalizedStringResource = "Upcoming"
         static let noRating = String(localized: "N/A")
-        static let ratingTitle = String(localized: "Rating")
-        static let spokenNoRating = String(localized: "Not available")
+        static let ratingTitle: LocalizedStringResource = "Rating"
+        static let spokenNoRating: LocalizedStringResource = "Not available"
         static let noSummary = String(localized: "No summary available.")
     }
 
@@ -30,17 +30,20 @@ struct ShowItemModel: Identifiable, Equatable {
     let websiteURL: URL?
     let lastUpdated: Date
 
-    var yearsText: String { years ?? Constants.unknownYears }
+    var yearsText: String { years ?? String(localized: Constants.unknownYears) }
     var ratingText: String { rating ?? Constants.noRating }
     var summaryText: String { summary ?? Constants.noSummary }
 
-    var spokenRating: String { "\(Constants.ratingTitle) \(rating ?? Constants.spokenNoRating)" }
+    var spokenRating: String { "\(String(localized: Constants.ratingTitle)) \(rating ?? String(localized: Constants.spokenNoRating))" }
 
-    var englishCard: String { spoken([name, englishYears, status, "Rating \(rating ?? "Not available")"]) }
+    var englishCard: String { spoken([name, englishYears, status, englishRating]) }
     var englishRow: String { spoken([name, englishYears]) }
     var englishDetails: String { spoken([englishYears, status, type, language, genres]) }
 
-    private var englishYears: String { years ?? "Upcoming" }
+    private var englishYears: String { years ?? Constants.unknownYears.inEnglish }
+    private var englishRating: String {
+        "\(Constants.ratingTitle.inEnglish) \(rating ?? Constants.spokenNoRating.inEnglish)"
+    }
 
     private func spoken(_ parts: [String]) -> String {
         parts.filter { !$0.isEmpty }.joined(separator: ", ")

@@ -58,7 +58,7 @@ struct ShowDetailView: View {
 
                 Spacer()
                 Text(show.summaryText)
-                    .environment(\.locale, show.summary == nil ? .current : Locale(identifier: "en"))
+                    .environment(\.locale, show.summary == nil ? .current : .english)
                     .accessibilityElement(children: .contain)
 
                 VStack(alignment: .leading) {
