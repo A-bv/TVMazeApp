@@ -36,20 +36,16 @@ The screens use Apple's standard components, so the app looks and behaves like t
 
 ## Architecture
 
-The app follows MVVM (Model, View, ViewModel). The code has five layers:
+The app follows MVVM (Model, View, ViewModel):
 
-- **Entry** starts the app: the App.
-- **Presentation** is what the user sees and taps: the Screens.
-  - e.g. a list of shows, a search bar.
-- **Logic** is the work behind a screen: its ViewModel, and the Transformer that shapes data. A ViewModel has no UI code, so tests run it directly. A screen without logic has no ViewModel.
-  - e.g. the search has one, to load results and handle an error. The detail screen has none.
-- **Persistence** saves data on the device: the Local store. A screen that saves and reads data uses it directly, with no ViewModel, because SwiftData handles that (the MV pattern, Model-View).
-  - e.g. the favorites.
-- **Networking** talks to the server: the Service fetches data, and the Session sends its requests. The Web API is the **Server**, outside the app.
+- **Model:** the data.
+- **View:** UI elements that show the data and send the user's actions to their ViewModel.
+- **ViewModel:** gets the data, holds the screen's state and handles the logic behind its UI elements.
+  - e.g. `SearchViewModel` loads the shows when the user submits a search, and reports an error if that fails.
 
-In MVVM terms, a Screen is the View, and the Models are the plain data that the layers pass to each other.
+A screen without logic needs no ViewModel.
 
-- e.g. a show with its name, poster and rating. It has three Models: a networking model as the Web API sends it, a domain model as the Screens show it, and a persistence model as the Local store saves it.
+On the diagram, the Screens are the Views.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -69,58 +65,47 @@ In MVVM terms, a Screen is the View, and the Models are the plain data that the 
 | --- | --- | --- |
 | Web API | `EXTERNAL` | the [TVmaze API](https://www.tvmaze.com/api), at `api.tvmaze.com`, and its pictures, at `static.tvmaze.com` |
 
-The app uses no third-party library.
-
 </details>
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-Why not another architecture:
-
 - **MVC** puts the logic in view controllers. SwiftUI has none, and logic in views cannot be tested without the UI.
-- **TCA** (The Composable Architecture) sends every change through one store and its reducers. Here each screen's state stays local, so a shared store is not needed.
+- **TCA** (The Composable Architecture) sends every change through one shared store. Here the search state belongs to one screen and SwiftData shares the favorites, so that store is not needed.
 - **VIPER** splits each screen into five parts. Here the screens are small, so most parts would be nearly empty.
-- **Clean Architecture** adds use-case layers between the screens and the data. Here there is one API and one local store, so these layers would only pass calls through.
+- **Clean Architecture** adds extra layers between the screens and the data. Here there is one API and one local store, so these layers would have no work to do.
 
 </details>
 
 ### Workflow
 
-1. **Launch.** The *App* creates the search *ViewModel* and the *Local store*, and opens the first *Screen*.
-2. **Action.** When you search, the screen asks its *ViewModel* to load the results.
-   - e.g. `SearchViewModel.loadShows`.
-3. **Data.** The ViewModel asks the *Service*, which sends the request through the *Session* to the *Web API*. The *Transformer* shapes the answer for the screen.
-   - e.g. `ShowSearchTransformer`.
-4. **Saving.** When you tap the heart, the screen saves or removes the show in the Local store.
-   - e.g. `FavoriteButton`.
-5. **Next screen.** Tapping a card opens the show's detail screen.
-   - e.g. a `NavigationLink` in the search results.
+- **Search:** the screen asks its ViewModel, which gets the shows from the Service and maps them with the Transformer.
+- **Save:** tapping the heart saves or removes the show in the Local store, and the favorites screen updates.
+  - e.g. `FavoriteButton`.
 
 ### Presentation
 
-- **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. The ViewModel is created once with `@State`, instead of the older `@StateObject`, and passed to the screen that uses it.
-- **Navigation:** screens open the next one themselves. Tapping a card follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
+- **Screen updates:** `@State` keeps the ViewModel alive while SwiftUI redraws the parts that changed.
+- **Navigation:** a `NavigationLink` opens the detail screen, inside a `NavigationStack`. The detail screen shows the show it receives, with no ViewModel.
 
 ### Logic
 
-- **Observation (iOS 17):** marking the ViewModel `@Observable` lets the view observe its changes, with no extra code. It replaces the older `ObservableObject`, and the view still updates when it receives the ViewModel as a plain property.
-- **Concurrency (Xcode 26):** with the new `MainActor` default isolation, all code runs on the main thread, the one that updates the screen, unless marked otherwise. So the ViewModel needs no `@MainActor`, and the app passes Swift 6's strict concurrency checks.
-- **Loading and errors:** the ViewModel tracks loading and errors, so the screen shows a spinner while waiting and an error message when something fails.
-- **Transformer:** the API sends raw data, such as dates like "2016-07-15" and summaries with HTML tags. The Transformer turns it into the domain models the screens use: years like "2016 – 2025", a rating like "8.4" and the summary as plain text. When the dates, the rating or the summary are missing, it leaves them empty, and the domain model shows a text such as "N/A" in their place, in the app's language. When the API changes, the screens don't have to.
-- **Dependency injection:** the ViewModel receives its service through a protocol, so unit tests can give it a fake service. The screen receives its ViewModel from outside, so UI tests can run the app with a fake service too.
+- **Observation (iOS 17):** the ViewModel is `@Observable`, so the screen follows its changes.
+- **Concurrency (Xcode 26):** the app's code runs on the main thread by default (`MainActor` isolation), and passes Swift 6's strict concurrency checks.
+- **States:** the ViewModel is idle, loading, loaded or failed, and the screen shows each one.
+- **Transformer:** turns the raw API data into what the screens show, so an API change doesn't affect them.
+  - e.g. `ShowSearchTransformer` removes a summary's HTML tags.
+- **Dependency injection:** the Service and the Session are protocols, so a fake can replace each one.
 
 ### Networking
 
-- **`async/await`:** the app waits for the API's answer without freezing the screen, instead of using the older completion handlers.
-- **`Decodable`:** turns the API's JSON text into networking models automatically. Fields the API sometimes leaves out are optional, so a missing one doesn't cause an error. Only the fields the app uses are decoded, so changes to the others can't break a search.
-- **Typed errors:** a bad status and bad JSON each have their own error case, so tests check each one. A network failure stays a `URLError`.
-- **DataSession:** a protocol that exists only for tests. In the app the service uses `URLSession`, but for tests we give it a fake session instead. Both follow `DataSession`, so the service accepts either one and is tested without internet.
+- **`async/await`:** the app waits for the Web API without freezing the screen.
+- **`Decodable`:** turns the JSON into networking models. The fields the Web API may leave empty are optional.
+  - e.g. an empty rating shows as "N/A".
+- **Errors:** a network failure stays a `URLError`, and a bad status or bad JSON is a Service error, so the screen tells a network failure from a bad answer.
 
 ### Persistence
 
-- **SwiftData (iOS 17):** Apple's tool for saving data on the device, newer than Core Data. Marking a class `@Model` is enough for SwiftData to save it, here the favorites.
-- **Reads:** `@Query`, the SwiftData version of Core Data's `@FetchRequest`, loads the favorites into a view and refreshes it by itself whenever one is added or removed.
-- **Writes:** views save and delete favorites through the model context, SwiftData's object for changes, which they reach with `@Environment`. For example, the favorite button turns the show on screen into a saved favorite.
+- **SwiftData (iOS 17):** `@Model` defines a saved favorite, `@Query` reads the favorites and refreshes the views, and the model context adds and removes them, so the favorites screen needs no ViewModel.
 
 ## Build & run
 
