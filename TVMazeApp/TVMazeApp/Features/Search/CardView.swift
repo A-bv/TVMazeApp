@@ -33,7 +33,6 @@ struct CardView: View {
                 .glassEffect()
         }
         .frame(width: Constants.posterWidth)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(show.spokenCard)
+        .spokenInEnglish(show.englishCard)
     }
 }

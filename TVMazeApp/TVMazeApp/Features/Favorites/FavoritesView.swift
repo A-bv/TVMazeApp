@@ -38,6 +38,7 @@ struct FavoritesView: View {
                                 Text(favorite.showItem.yearsText).foregroundStyle(.secondary)
                             }
                         }
+                        .spokenInEnglish(favorite.showItem.englishRow)
                     }
                 }
                 .onDelete { offsets in

@@ -18,6 +18,8 @@ struct FavoriteButton: View {
         static let removeIcon = "heart.fill"
         static let addAccessibilityLabel = String(localized: "Add to favorites")
         static let removeAccessibilityLabel = String(localized: "Remove from favorites")
+        static let addEnglishLabel = "Add to favorites"
+        static let removeEnglishLabel = "Remove from favorites"
     }
 
     @Environment(\.modelContext) private var context
@@ -45,9 +47,9 @@ struct FavoriteButton: View {
                 .foregroundStyle(Color.primary)
                 .frame(width: Constants.buttonSize, height: Constants.buttonSize)
                 .background(.white.opacity(Constants.backgroundOpacity), in: Circle())
+                .spokenInEnglish("\(saved == nil ? Constants.addEnglishLabel : Constants.removeEnglishLabel), \(show.name)")
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .accessibilityLabel("\(label), \(show.name)")
         .accessibilityInputLabels([label])
     }
 }

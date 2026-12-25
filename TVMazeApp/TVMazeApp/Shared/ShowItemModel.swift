@@ -35,8 +35,12 @@ struct ShowItemModel: Identifiable, Equatable {
     var summaryText: String { summary ?? Constants.noSummary }
 
     var spokenRating: String { "\(Constants.ratingTitle) \(rating ?? Constants.spokenNoRating)" }
-    var spokenCard: String { spoken([name, yearsText, status, spokenRating]) }
-    var spokenDetails: String { spoken([yearsText, status, type, language, genres]) }
+
+    var englishCard: String { spoken([name, englishYears, status, "Rating \(rating ?? "Not available")"]) }
+    var englishRow: String { spoken([name, englishYears]) }
+    var englishDetails: String { spoken([englishYears, status, type, language, genres]) }
+
+    private var englishYears: String { years ?? "Upcoming" }
 
     private func spoken(_ parts: [String]) -> String {
         parts.filter { !$0.isEmpty }.joined(separator: ", ")

@@ -35,6 +35,7 @@ struct ShowDetailView: View {
                     HStack {
                         Text(show.name)
                             .font(.title.bold())
+                            .spokenInEnglish(show.name)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
                         Label(show.ratingText, systemImage: Constants.ratingIcon)
@@ -50,14 +51,14 @@ struct ShowDetailView: View {
                         Text(show.genres)
                     }
                     .foregroundStyle(.secondary)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(show.spokenDetails)
+                    .spokenInEnglish(show.englishDetails)
                     .accessibilityAddTraits(.isStaticText)
                 }
                 .accessibilityElement(children: .contain)
 
                 Spacer()
                 Text(show.summaryText)
+                    .environment(\.locale, show.summary == nil ? .current : Locale(identifier: "en"))
                     .accessibilityElement(children: .contain)
 
                 VStack(alignment: .leading) {

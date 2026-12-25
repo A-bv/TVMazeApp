@@ -31,7 +31,6 @@ final class TVMazeAppUITests: XCTestCase {
         static let showSummary = "A sample show for UI tests."
         static let websiteTitle = "Website"
         static let frenchTitle = "Séries TV"
-        static let frenchAddLabel = "Ajouter aux favoris, Northern Lights"
         static let frenchFavoritesTab = "Favoris"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
@@ -72,7 +71,9 @@ final class TVMazeAppUITests: XCTestCase {
         openTab(Constants.favoritesTab, in: app)
 
         XCTAssertTrue(app.cells.element(boundBy: 1).waitForExistence(timeout: Constants.timeout))
-        XCTAssertTrue(app.cells.firstMatch.staticTexts[Constants.secondShowName].exists)
+        let lastAdded = app.cells.firstMatch.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", Constants.secondShowName))
+        XCTAssertTrue(lastAdded.firstMatch.exists)
     }
 
     @MainActor
@@ -119,7 +120,7 @@ final class TVMazeAppUITests: XCTestCase {
         let app = launchedApp(language: "fr", locale: "fr_FR")
         XCTAssertTrue(app.navigationBars[Constants.frenchTitle].waitForExistence(timeout: Constants.timeout))
         search(Constants.search, in: app)
-        XCTAssertTrue(app.buttons[Constants.frenchAddLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.buttons[Constants.addLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
         XCTAssertTrue(app.tabBars.buttons[Constants.frenchFavoritesTab].exists)
     }
 
