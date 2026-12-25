@@ -29,7 +29,7 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking
 - **Tabs (iOS 18):** each tab is declared with the new `Tab` API, instead of the older `.tabItem`.
 - **Search:** `.searchable` adds the standard iOS search bar, and the ViewModel loads the results when the user presses Search on the keyboard.
 - **Empty states (iOS 17):** `ContentUnavailableView` shows a message before the first search, when a search fails, with a button to try again, or when there are no favorites, and Apple's standard "No Results" view when nothing is found.
-- **Accessibility:** VoiceOver labels describe what buttons do and what values mean, and text adapts to the user's chosen size.
+- **Accessibility:** VoiceOver reads each show in one go, moves from section to section, announces when a search ends, and reads English texts with an English voice. Text adapts to the user's chosen size.
 - **Localization (Xcode 15):** a String Catalog holds the app's text in English and French, instead of the older `.strings` files.
 
 ## Architecture
