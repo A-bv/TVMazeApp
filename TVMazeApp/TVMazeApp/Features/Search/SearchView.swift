@@ -13,8 +13,6 @@ struct SearchView: View {
         static let title = String(localized: "TV Shows")
         static let searchPrompt = String(localized: "Search a show")
         static let errorTitle = String(localized: "Something went wrong")
-        static let connectionErrorMessage = String(localized: "Check your internet connection.")
-        static let serviceErrorMessage = String(localized: "TVmaze can't answer right now.")
         static let errorIcon = "exclamationmark.triangle"
         static let retryTitle = String(localized: "Try again")
         static let emptyTitle = String(localized: "Search for a show")
@@ -40,6 +38,11 @@ struct SearchView: View {
                     submittedSearch = searchText
                     submitCount += 1
                 }
+                .onChange(of: viewModel.state) {
+                    if let announcement = viewModel.announcement {
+                        AccessibilityNotification.Announcement(announcement).post()
+                    }
+                }
                 .task(id: submitCount) {
                     await viewModel.loadShows(entry: submittedSearch)
                 }
@@ -58,7 +61,7 @@ struct SearchView: View {
             ContentUnavailableView {
                 Label(Constants.errorTitle, systemImage: Constants.errorIcon)
             } description: {
-                Text(failure == .connection ? Constants.connectionErrorMessage : Constants.serviceErrorMessage)
+                Text(failure.message)
             } actions: {
                 Button(Constants.retryTitle) {
                     submitCount += 1

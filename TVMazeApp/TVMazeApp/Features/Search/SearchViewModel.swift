@@ -21,6 +21,13 @@ final class SearchViewModel {
     enum SearchFailure {
         case connection
         case service
+
+        var message: String {
+            switch self {
+            case .connection: String(localized: "Check your internet connection.")
+            case .service: String(localized: "TVmaze can't answer right now.")
+            }
+        }
     }
 
     private let service: TVMazeAPIService
@@ -30,6 +37,14 @@ final class SearchViewModel {
 
     init(service: TVMazeAPIService = TVMazeAPIServiceImpl()) {
         self.service = service
+    }
+
+    var announcement: String? {
+        switch state {
+        case .idle, .loading: nil
+        case .loaded(let shows, _): String(localized: "\(shows.count) results")
+        case .failed(let failure): failure.message
+        }
     }
 
     func loadShows(entry: String) async {

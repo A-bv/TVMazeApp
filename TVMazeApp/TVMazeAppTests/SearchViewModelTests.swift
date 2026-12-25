@@ -46,6 +46,17 @@ struct SearchViewModelTests {
         #expect(sut.state == .failed(.service))
     }
 
+    @Test func viewModel_whenSearchEnds_announcesTheResultsOrTheError() async {
+        let sut = makeSut(service: MockTVMazeAPIService(mockedShows: FakeShowSearchData.makeShows()))
+        #expect(sut.announcement == nil)
+        await sut.loadShows(entry: "girls")
+        #expect(sut.announcement == String(localized: "\(1) results"))
+
+        let failingSut = makeSut(service: MockTVMazeAPIService(mockedShows: [], error: URLError(.notConnectedToInternet)))
+        await failingSut.loadShows(entry: "girls")
+        #expect(failingSut.announcement == String(localized: "Check your internet connection."))
+    }
+
     @Test func viewModel_whenEntryIsEmpty_doesNotSearch() async {
         let service = MockTVMazeAPIService(mockedShows: [])
         let sut = makeSut(service: service)
