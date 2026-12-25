@@ -7,7 +7,7 @@
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-8E44AD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking, local storage, tests, accessibility and localization), built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
+TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app, built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
 
 <p align="center">
   <img src="docs/screenshots/search.png" width="190" alt="Search results for “stranger” shown as a horizontal carousel of poster cards">
@@ -18,19 +18,21 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app (networking
 
 ## Features
 
-- Search shows from the [TVmaze API](https://www.tvmaze.com/api) by name and browse the results as poster cards.
-- Open a show for its full details and a link to its website.
-- Save favorites on device from any card or detail screen, and find them in their own tab, newest first.
-- Use the app in English or French. Show details, such as the summary, stay in English, as TVmaze sends them.
+- Search TV shows from the [TVmaze API](https://www.tvmaze.com/api).
+- Read a show's details and open its website.
+- Save favorites on device.
+- Use the app in English or French (show details stay in English).
 
 ## Interface
 
-- **Liquid Glass (iOS 26):** Apple's new see-through design. `glassEffect` gives any view the glass look, and the `.glassProminent` button style makes a button stand out with it.
-- **Tabs (iOS 18):** each tab is declared with the new `Tab` API, instead of the older `.tabItem`.
-- **Search:** `.searchable` adds the standard iOS search bar, and the ViewModel loads the results when the user presses Search on the keyboard.
-- **Empty states (iOS 17):** `ContentUnavailableView` shows a message before the first search, when a search fails, with a button to try again, or when there are no favorites, and Apple's standard "No Results" view when nothing is found.
-- **Accessibility:** VoiceOver reads each show in one go, moves from section to section, announces when a search ends, and reads English texts with an English voice. Text adapts to the user's chosen size.
-- **Localization (Xcode 15):** a String Catalog holds the app's text in English and French, instead of the older `.strings` files.
+The screens use Apple's standard components, so the app looks and behaves like the rest of iOS.
+
+- **Liquid Glass:** iOS 26's new design, on the bars, buttons and ratings.
+- **Navigation:** two tabs, Search and Favorites, each with its own screens.
+- **Search:** the standard iOS search bar.
+- **Empty and error screens:** Apple's standard message screens, with a "Try again" button after an error.
+- **Localization:** a String Catalog holds the English and French texts.
+- **Accessibility:** VoiceOver reads each show in one go, moves between sections and announces search results. Text follows the user's chosen size.
 
 ## Architecture
 
@@ -141,10 +143,8 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 
 ## Tests
 
-- **Swift Testing:** Apple's testing framework, newer than XCTest. `@Test` marks a test, `#expect` checks a result or an error, and `#require` stops a test early when something it needs is missing.
-- **Coverage:** the service, the ViewModel and the Transformer are tested with mocks, and the saved favorites with an in-memory database, all without internet.
-- **UI tests:** `XCUIAutomation` drives a test version of the app through search, favorites, show details, empty results, errors, retried searches and French, and `performAccessibilityAudit` checks the search, detail and favorites screens. Contrast is not checked on the detail screen, where iOS 26 fades text under the tab bar. The test version injects a fake service, so the tests need no network and the app has no test code. They're written in XCTest because Swift Testing doesn't support UI tests.
-- **Real API data:** a JSON file recorded from the real API, with one show fully filled and one with every optional field empty or missing, so decoding is checked against what the API really sends.
+- **Unit tests (Swift Testing):** the service, the ViewModel, the Transformer and the saved favorites, without internet. The ViewModel has no UI code, so tests run it directly. One test decodes an answer recorded from the real API.
+- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks every screen, except contrast on the detail screen.
 - **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
 
 ## Author
@@ -153,4 +153,4 @@ Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://ww
 
 ## License
 
-The code is under the MIT license. See [LICENSE](LICENSE). The show data comes from [TVmaze](https://www.tvmaze.com) under CC BY-SA, and the detail screen credits it.
+MIT. See [LICENSE](LICENSE). The show data comes from [TVmaze](https://www.tvmaze.com) under CC BY-SA, and the detail screen credits it.
