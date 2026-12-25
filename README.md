@@ -98,12 +98,6 @@ Why not another architecture:
 
 - **Screen updates:** when data changes, SwiftUI redraws only the parts that show it. The ViewModel is created once with `@State`, instead of the older `@StateObject`, and passed to the screen that uses it.
 - **Navigation:** screens open the next one themselves. Tapping a card follows a `NavigationLink` to the detail screen, inside a `NavigationStack`. UIKit apps often needed a separate coordinator object to move between screens.
-- **Liquid Glass (iOS 26):** Apple's new see-through design. `glassEffect` gives any view the glass look, and the `.glassProminent` button style makes a button stand out with it.
-- **Search:** `.searchable` adds the standard iOS search bar, and the ViewModel loads the results when the user presses Search on the keyboard.
-- **Empty states (iOS 17):** `ContentUnavailableView` shows a message before the first search or when a search fails, and Apple's standard "No Results" view when nothing is found.
-- **Accessibility:** VoiceOver labels describe what buttons do and what values mean, and text adapts to the user's chosen size.
-- **Localization (Xcode 15):** a String Catalog holds the app's text in English and French, instead of the older `.strings` files.
-- **Tabs (iOS 18):** each tab is declared with the new `Tab` API, instead of the older `.tabItem`.
 
 ### Logic
 
