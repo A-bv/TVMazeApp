@@ -81,6 +81,7 @@ struct SearchView: View {
                                 CardView(show: show)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityInputLabels([show.name])
                             .overlay(alignment: .topTrailing) {
                                 FavoriteButton(show: show)
                                     .glassEffect(.regular.interactive(), in: .circle)

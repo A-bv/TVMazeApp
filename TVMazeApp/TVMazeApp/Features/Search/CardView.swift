@@ -12,7 +12,6 @@ struct CardView: View {
         static let posterWidth: CGFloat = 210
         static let posterHeight: CGFloat = 295
         static let ratingIcon = "star.fill"
-        static let ratingAccessibilityLabel = String(localized: "Rating")
         static let cornerRadius: CGFloat = 16
     }
     
@@ -32,8 +31,9 @@ struct CardView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Label(show.ratingText, systemImage: Constants.ratingIcon)
                 .glassEffect()
-                .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.ratingText)")
         }
         .frame(width: Constants.posterWidth)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(show.spokenCard)
     }
 }

@@ -10,7 +10,6 @@ import SwiftUI
 struct ShowDetailView: View {
     private enum Constants {
         static let ratingIcon = "star.fill"
-        static let ratingAccessibilityLabel = String(localized: "Rating")
         static let websiteTitle = String(localized: "Website")
         static let updatedTitle = String(localized: "Last updated:")
         static let creditTitle = String(localized: "Data from TVmaze (CC BY-SA)")
@@ -37,14 +36,20 @@ struct ShowDetailView: View {
                     Spacer()
                     Label(show.ratingText, systemImage: Constants.ratingIcon)
                         .glassEffect()
-                        .accessibilityLabel("\(Constants.ratingAccessibilityLabel) \(show.ratingText)")
+                        .accessibilityLabel(show.spokenRating)
                     FavoriteButton(show: show)
                         .glassEffect()
                 }
                 
-                Text("\(show.yearsText) • \(show.status)").foregroundStyle(.secondary)
-                Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • ")).foregroundStyle(.secondary)
-                Text(show.genres).foregroundStyle(.secondary)
+                VStack(alignment: .leading) {
+                    Text("\(show.yearsText) • \(show.status)")
+                    Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • "))
+                    Text(show.genres)
+                }
+                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(show.spokenDetails)
+                .accessibilityAddTraits(.isStaticText)
                 Spacer()
                 Text(show.summaryText)
                 

@@ -15,8 +15,9 @@ final class TVMazeAppUITests: XCTestCase {
         static let failingOnceSearch = "retry"
         static let showName = "Northern Lights"
         static let secondShowName = "Harbor Town"
-        static let addLabel = "Add to favorites"
-        static let removeLabel = "Remove from favorites"
+        static let addLabel = "Add to favorites, Northern Lights"
+        static let secondAddLabel = "Add to favorites, Harbor Town"
+        static let removeLabel = "Remove from favorites, Northern Lights"
         static let favoritesTab = "Favorites"
         static let noFavoritesTitle = "No favorites yet"
         static let deleteLabel = "Delete"
@@ -25,12 +26,12 @@ final class TVMazeAppUITests: XCTestCase {
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
         static let connectionErrorMessage = "Check your internet connection."
         static let retryTitle = "Try again"
-        static let showYears = "2019 • Running"
-        static let showDetails = "Scripted • English"
+        static let showCard = "Northern Lights, 2019, Running, Rating 8.1"
+        static let showDetails = "2019, Running, Scripted, English, Drama"
         static let showSummary = "A sample show for UI tests."
         static let websiteTitle = "Website"
         static let frenchTitle = "Séries TV"
-        static let frenchAddLabel = "Ajouter aux favoris"
+        static let frenchAddLabel = "Ajouter aux favoris, Northern Lights"
         static let frenchFavoritesTab = "Favoris"
         static let systemSearchClearButton = "_UITextFieldClearButton"
         static let timeout: TimeInterval = 10
@@ -66,7 +67,7 @@ final class TVMazeAppUITests: XCTestCase {
         XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
         addButton.tap()
         XCTAssertTrue(app.buttons[Constants.removeLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
-        app.buttons[Constants.addLabel].firstMatch.tap()
+        app.buttons[Constants.secondAddLabel].tap()
 
         openTab(Constants.favoritesTab, in: app)
 
@@ -78,14 +79,14 @@ final class TVMazeAppUITests: XCTestCase {
     func testResultsStayAfterComingBackFromAShow() {
         let app = launchedApp()
         search(Constants.search, in: app)
-        let showName = app.staticTexts[Constants.showName].firstMatch
-        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
-        showName.tap()
+        let card = app.buttons[Constants.showCard]
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        card.tap()
         XCTAssertTrue(app.navigationBars[Constants.showName].waitForExistence(timeout: Constants.timeout))
 
         app.navigationBars.buttons.firstMatch.tap()
 
-        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
         XCTAssertFalse(app.activityIndicators.firstMatch.exists)
     }
 
@@ -93,9 +94,9 @@ final class TVMazeAppUITests: XCTestCase {
     func testShowDetailCreditsTVmaze() {
         let app = launchedApp()
         search(Constants.search, in: app)
-        let showName = app.staticTexts[Constants.showName].firstMatch
-        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
-        showName.tap()
+        let card = app.buttons[Constants.showCard]
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        card.tap()
 
         XCTAssertTrue(app.descendants(matching: .any)[Constants.creditTitle].waitForExistence(timeout: Constants.timeout))
     }
@@ -104,12 +105,11 @@ final class TVMazeAppUITests: XCTestCase {
     func testShowDetailShowsTheShow() {
         let app = launchedApp()
         search(Constants.search, in: app)
-        let showName = app.staticTexts[Constants.showName].firstMatch
-        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
-        showName.tap()
+        let card = app.buttons[Constants.showCard]
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        card.tap()
 
         XCTAssertTrue(app.staticTexts[Constants.showDetails].waitForExistence(timeout: Constants.timeout))
-        XCTAssertTrue(app.staticTexts[Constants.showYears].exists)
         XCTAssertTrue(app.staticTexts[Constants.showSummary].exists)
         XCTAssertTrue(app.descendants(matching: .any)[Constants.websiteTitle].exists)
     }
@@ -129,12 +129,12 @@ final class TVMazeAppUITests: XCTestCase {
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = launchedApp()
         search(Constants.search, in: app)
-        let years = app.staticTexts[Constants.showYears].firstMatch
-        XCTAssertTrue(years.waitForExistence(timeout: Constants.timeout))
+        let card = app.buttons[Constants.showCard]
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
 
         app.scrollViews.firstMatch.swipeUp()
 
-        XCTAssertTrue(years.isHittable)
+        XCTAssertLessThanOrEqual(card.frame.maxY, app.tabBars.firstMatch.frame.minY)
     }
 
     @MainActor
@@ -160,7 +160,7 @@ final class TVMazeAppUITests: XCTestCase {
         app.searchFields.firstMatch.tap()
         app.searchFields.firstMatch.typeText("\n")
 
-        XCTAssertTrue(app.staticTexts[Constants.showName].waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.buttons[Constants.showCard].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
@@ -171,7 +171,7 @@ final class TVMazeAppUITests: XCTestCase {
 
         app.buttons[Constants.retryTitle].tap()
 
-        XCTAssertTrue(app.staticTexts[Constants.showName].waitForExistence(timeout: Constants.timeout))
+        XCTAssertTrue(app.buttons[Constants.showCard].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
@@ -186,9 +186,9 @@ final class TVMazeAppUITests: XCTestCase {
     func testShowDetailHasNoAccessibilityIssues() throws {
         let app = launchedApp()
         search(Constants.search, in: app)
-        let showName = app.staticTexts[Constants.showName].firstMatch
-        XCTAssertTrue(showName.waitForExistence(timeout: Constants.timeout))
-        showName.tap()
+        let card = app.buttons[Constants.showCard]
+        XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
+        card.tap()
         XCTAssertTrue(app.navigationBars[Constants.showName].waitForExistence(timeout: Constants.timeout))
         try audit(app, for: .all.subtracting(.contrast))
     }

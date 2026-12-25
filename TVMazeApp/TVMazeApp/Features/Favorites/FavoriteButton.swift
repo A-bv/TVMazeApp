@@ -31,6 +31,7 @@ struct FavoriteButton: View {
 
     var body: some View {
         let saved = favorites.first
+        let label = saved == nil ? Constants.addAccessibilityLabel : Constants.removeAccessibilityLabel
 
         Button {
             if let saved {
@@ -46,6 +47,7 @@ struct FavoriteButton: View {
                 .background(.white.opacity(Constants.backgroundOpacity), in: Circle())
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .accessibilityLabel(saved == nil ? Constants.addAccessibilityLabel : Constants.removeAccessibilityLabel)
+        .accessibilityLabel("\(label), \(show.name)")
+        .accessibilityInputLabels([label])
     }
 }
