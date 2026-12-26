@@ -23,16 +23,6 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app, built with
 - Save favorites on device.
 - Use the app in English or French (show details stay in English).
 
-## Interface
-
-The screens use Apple's standard components, so the app looks and behaves like the rest of iOS.
-
-- **Liquid Glass:** iOS 26's new design, on the bars, buttons and ratings.
-- **Navigation:** two tabs, Search and Favorites, each with its own screens.
-- **Search:** the standard iOS search bar.
-- **Empty and error screens:** Apple's standard message screens, with a "Try again" button after an error.
-- **Localization:** a String Catalog holds the English and French texts.
-
 ## Architecture
 
 The app follows MVVM (Model, View, ViewModel):
@@ -85,6 +75,7 @@ On the diagram, the Screens are the Views.
 
 - **Screen updates:** `@State` keeps the ViewModel alive while SwiftUI redraws the parts that changed.
 - **Navigation:** a `NavigationLink` opens the detail screen, inside a `NavigationStack`. The detail screen shows the show it receives, with no ViewModel.
+- **Liquid Glass (iOS 26):** Apple's see-through material, on the bars, buttons and ratings.
 
 ### Logic
 
