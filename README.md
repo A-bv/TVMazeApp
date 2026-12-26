@@ -119,15 +119,16 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 ## Tests
 
 - **Unit tests (Swift Testing):** the service, the ViewModel, the Transformer and the saved favorites, without internet. The ViewModel has no UI code, so tests run it directly. One test decodes an answer recorded from the real API.
-- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks the search results, details and favorites, except contrast on the details.
+- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks every screen, except contrast on the details, text size on the welcome screen, and the search bar's clear button.
 - **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
 
-- **Works:** VoiceOver reads each show in one go and announces search results. Text follows the user's chosen size.
-- **Not checked:** keyboard use, and contrast in dark mode.
+- **Works:** VoiceOver reads each show in one go and announces searches. Text follows the user's chosen size, up to the largest.
+- **How:** Apple's components do most of the work. The app adds a few SwiftUI modifiers, and [one short file](TVMazeApp/TVMazeApp/Shared/SpokenEnglish.swift) that makes VoiceOver read English texts with an English voice.
+- **To fix:** a keyboard does not reach the two links on a show's page. Some text drawn by Apple is too pale, e.g. the search bar's hint.
 
 ## Author
 
