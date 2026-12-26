@@ -21,6 +21,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let favoritesTab = "Favorites"
         static let noFavoritesTitle = "No favorites yet"
         static let deleteLabel = "Delete"
+        static let welcomeTitle = "Search for a show"
         static let noResultsTitle = "No Results for “nothing”"
         static let errorTitle = "Something went wrong"
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
@@ -179,6 +180,37 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    func testWelcomeHasNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        XCTAssertTrue(app.staticTexts[Constants.welcomeTitle].waitForExistence(timeout: Constants.timeout))
+        try audit(app, for: .all.subtracting([.dynamicType, .textClipped]))
+    }
+
+    @MainActor
+    func testNoResultsHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        search(Constants.noResultsSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.noResultsTitle].waitForExistence(timeout: Constants.timeout))
+        try audit(app)
+    }
+
+    @MainActor
+    func testErrorHasNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        search(Constants.failingSearch, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.errorTitle].waitForExistence(timeout: Constants.timeout))
+        try audit(app)
+    }
+
+    @MainActor
+    func testNoFavoritesHaveNoAccessibilityIssues() throws {
+        let app = launchedApp()
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.noFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+        try audit(app)
+    }
+
+    @MainActor
     func testSearchResultsHaveNoAccessibilityIssues() throws {
         let app = launchedApp()
         search(Constants.search, in: app)
@@ -194,6 +226,7 @@ final class TVMazeAppUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: Constants.timeout))
         card.tap()
         XCTAssertTrue(app.navigationBars[Constants.showName].waitForExistence(timeout: Constants.timeout))
+        app.swipeUp()
         try audit(app, for: .all.subtracting(.contrast))
     }
 
