@@ -82,7 +82,7 @@ On the diagram, the Screens are the Views.
 - **Observation (iOS 17):** the ViewModel is `@Observable`, so the screen follows its changes.
 - **Concurrency (Xcode 26):** the app's code runs on the main thread by default (`MainActor` isolation), and passes Swift 6's strict concurrency checks.
 - **States:** the ViewModel is idle, loading, loaded or failed, and the screen shows each one.
-- **Transformer:** turns the raw API data into what the screens show, so an API change doesn't affect them.
+- **Transformer:** turns the raw API data into what the screens show, so the screens don't depend on the API's format.
   - e.g. `ShowSearchTransformer` removes a summary's HTML tags.
 - **Dependency injection:** the Service and the Session are protocols, so a fake can replace each one.
 
