@@ -34,7 +34,7 @@ The app follows MVVM (Model, View, ViewModel):
 
 A screen without logic needs no ViewModel.
 
-On the diagram, the Screens are the Views.
+On the diagram, the Screens are the Views. The Models are the data the parts pass to each other, so they have no box on the diagram.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -84,7 +84,7 @@ On the diagram, the Screens are the Views.
 - **States:** the ViewModel is idle, loading, loaded or failed, and the screen shows each one.
 - **Transformer:** turns the raw API data into what the screens show, so the screens don't depend on the API's format.
   - e.g. `ShowSearchTransformer` removes a summary's HTML tags.
-- **Dependency injection:** the Service and the Session are protocols, so a fake can replace each one.
+- **Dependency injection:** the Service and the Session are protocols, so tests can replace them with fakes.
 
 ### Networking
 
