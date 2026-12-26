@@ -32,7 +32,7 @@ The screens use Apple's standard components, so the app looks and behaves like t
 - **Search:** the standard iOS search bar.
 - **Empty and error screens:** Apple's standard message screens, with a "Try again" button after an error.
 - **Localization:** a String Catalog holds the English and French texts.
-- **Accessibility:** VoiceOver reads each show in one go, moves between sections and announces search results. Text follows the user's chosen size.
+- **Accessibility:** checked with VoiceOver and Apple's accessibility audit, but not reviewed against WCAG 2.1 AA. VoiceOver reads each show in one go, moves between sections and announces search results. Text follows the user's chosen size.
 
 ## Architecture
 
@@ -129,7 +129,7 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 ## Tests
 
 - **Unit tests (Swift Testing):** the service, the ViewModel, the Transformer and the saved favorites, without internet. The ViewModel has no UI code, so tests run it directly. One test decodes an answer recorded from the real API.
-- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks every screen, except contrast on the detail screen.
+- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks the search results, details and favorites, except contrast on the details.
 - **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
 
 ## Author
