@@ -13,7 +13,6 @@ struct FavoriteButton: View {
     
     private enum Constants {
         static let buttonSize: CGFloat = 40
-        static let backgroundOpacity: CGFloat = 0.3
         static let addIcon = "heart"
         static let removeIcon = "heart.fill"
         static let addTitle: LocalizedStringResource = "Add to favorites"
@@ -44,7 +43,6 @@ struct FavoriteButton: View {
                 .font(.title2)
                 .foregroundStyle(Color.primary)
                 .frame(width: Constants.buttonSize, height: Constants.buttonSize)
-                .background(.white.opacity(Constants.backgroundOpacity), in: Circle())
                 .spokenInEnglish("\(title.inEnglish), \(show.name)")
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
