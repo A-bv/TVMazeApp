@@ -22,6 +22,7 @@ struct ShowDetailView: View {
     let show: ShowItemModel
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
@@ -32,17 +33,19 @@ struct ShowDetailView: View {
                     .frame(maxWidth: .infinity, maxHeight: horizontalSizeClass == .regular ? Constants.wideScreenPosterHeight : nil)
 
                 VStack(alignment: .leading) {
-                    HStack {
+                    titleLayout {
                         Text(show.name)
                             .font(.title.bold())
                             .spokenInEnglish(show.name)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        Label(show.ratingText, systemImage: Constants.ratingIcon)
-                            .glassEffect()
-                            .accessibilityLabel(show.spokenRating)
-                        FavoriteButton(show: show)
-                            .glassEffect()
+                        HStack {
+                            Label(show.ratingText, systemImage: Constants.ratingIcon)
+                                .glassEffect()
+                                .accessibilityLabel(show.spokenRating)
+                            FavoriteButton(show: show)
+                                .glassEffect()
+                        }
                     }
 
                     VStack(alignment: .leading) {
@@ -79,6 +82,12 @@ struct ShowDetailView: View {
         }
         .navigationTitle(show.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var titleLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading))
+            : AnyLayout(HStackLayout())
     }
 }
 
