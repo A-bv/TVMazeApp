@@ -35,7 +35,7 @@ struct FavoritesView: View {
                                 .clipShape(.rect(cornerRadius: Constants.thumbnailCornerRadius))
                             VStack(alignment: .leading) {
                                 Text(favorite.name).font(.headline)
-                                Text(favorite.showItem.yearsText).foregroundStyle(.secondary)
+                                Text(favorite.showItem.yearsText)
                             }
                         }
                         .spokenInEnglish(favorite.showItem.englishRow)
@@ -52,7 +52,7 @@ struct FavoritesView: View {
                     ContentUnavailableView(
                         Constants.emptyTitle,
                         systemImage: Constants.emptyIcon,
-                        description: Text(Constants.emptyMessage))
+                        description: Text(Constants.emptyMessage).foregroundStyle(.primary))
                 }
             }
             .navigationTitle(Constants.title)

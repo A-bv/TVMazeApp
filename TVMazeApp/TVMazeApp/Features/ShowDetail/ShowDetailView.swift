@@ -50,7 +50,6 @@ struct ShowDetailView: View {
                         Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • "))
                         Text(show.genres)
                     }
-                    .foregroundStyle(.secondary)
                     .spokenInEnglish(show.englishDetails)
                     .accessibilityAddTraits(.isStaticText)
                 }
@@ -64,12 +63,11 @@ struct ShowDetailView: View {
                 VStack(alignment: .leading) {
                     if let url = show.websiteURL {
                         Link(Constants.websiteTitle, destination: url)
-                            .buttonStyle(.glassProminent)
+                            .buttonStyle(.glass)
                     }
 
                     Text("\(Constants.updatedTitle) \(show.lastUpdated.formatted(date: .abbreviated, time: .omitted))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
 
                     if let url = Constants.creditURL {
                         Link(Constants.creditTitle, destination: url)

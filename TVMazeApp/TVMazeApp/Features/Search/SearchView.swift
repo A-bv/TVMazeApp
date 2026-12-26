@@ -56,17 +56,17 @@ struct SearchView: View {
             ContentUnavailableView(
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
-                description: Text(Constants.emptyMessage))
+                description: Text(Constants.emptyMessage).foregroundStyle(.primary))
         case .failed(let failure):
             ContentUnavailableView {
                 Label(Constants.errorTitle, systemImage: Constants.errorIcon)
             } description: {
-                Text(failure.message)
+                Text(failure.message).foregroundStyle(.primary)
             } actions: {
                 Button(Constants.retryTitle) {
                     submitCount += 1
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.glass)
             }
             .accessibilityElement(children: .contain)
         case .loading:

@@ -27,7 +27,6 @@ struct CardView: View {
                 .font(.headline)
                 .fixedSize(horizontal: false, vertical: true)
             Text("\(show.yearsText) • \(show.status)")
-                .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Label(show.ratingText, systemImage: Constants.ratingIcon)
                 .glassEffect()
