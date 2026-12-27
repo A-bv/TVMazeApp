@@ -61,6 +61,22 @@ final class TVMazeAppUITests: XCTestCase {
     }
 
     @MainActor
+    func testHeartAddsThenRemovesAFavorite() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        let removeButton = app.buttons[Constants.removeLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+        XCTAssertTrue(removeButton.waitForExistence(timeout: Constants.timeout))
+        removeButton.tap()
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+
+        openTab(Constants.favoritesTab, in: app)
+        XCTAssertTrue(app.staticTexts[Constants.noFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
     func testFavoritesShowTheLastAddedFirst() {
         let app = launchedApp()
         search(Constants.search, in: app)

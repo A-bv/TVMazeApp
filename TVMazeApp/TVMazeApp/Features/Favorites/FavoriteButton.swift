@@ -33,11 +33,7 @@ struct FavoriteButton: View {
         let title = saved == nil ? Constants.addTitle : Constants.removeTitle
 
         Button {
-            if let saved {
-                context.delete(saved)
-            } else {
-                context.insert(SavedShowModel(from: show))
-            }
+            context.toggleFavorite(show, saved: saved)
         } label: {
             Image(systemName: saved == nil ? Constants.addIcon : Constants.removeIcon)
                 .font(.title2)

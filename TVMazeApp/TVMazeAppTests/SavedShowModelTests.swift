@@ -43,6 +43,21 @@ struct SavedShowModelTests {
         #expect(try context.fetchCount(FetchDescriptor<SavedShowModel>()) == 1)
     }
 
+    @Test func favorite_whenToggled_isSavedThenRemoved() throws {
+        let show = try makeShow()
+        let container = try makeContainer()
+        let context = container.mainContext
+
+        context.toggleFavorite(show, saved: nil)
+        try context.save()
+        let saved = try #require(context.fetch(FetchDescriptor<SavedShowModel>()).first)
+        #expect(saved.showItem == show)
+
+        context.toggleFavorite(show, saved: saved)
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<SavedShowModel>()) == 0)
+    }
+
     @Test func savedShow_withMissingData_savesNoPlaceholder() throws {
         let shows = FakeShowSearchData.makeShows(withNilValues: true, isUpcoming: true)
         let show = try #require(ShowSearchTransformer().transform(shows).first)
