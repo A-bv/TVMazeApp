@@ -8,7 +8,7 @@
 @testable import TVMazeApp
 
 enum FakeShowSearchData {
-    static func makeShows(withNilValues: Bool = false, isUpcoming: Bool = false, ended: String = "2022-09-17", summary: String = "<p>Text <b>test.</b></p>") -> [ShowSearchModel] {
+    static func makeShows(withNilValues: Bool = false, isUpcoming: Bool = false, ended: String = "2022-09-17", officialSite: String = "https://www.site.com", summary: String = "<p>Text <b>test.</b></p>") -> [ShowSearchModel] {
         let show = Show(
                 id: 0,
                 url: "www.maze-url.com",
@@ -19,7 +19,7 @@ enum FakeShowSearchData {
                 status: isUpcoming ? "In Development" : "status",
                 premiered: isUpcoming ? nil : "2021-09-17",
                 ended: withNilValues ? nil : ended,
-                officialSite: withNilValues ? nil : "https://www.site.com",
+                officialSite: withNilValues ? nil : officialSite,
                 rating: Rating(average: withNilValues ? nil : 5.4),
                 image: isUpcoming ? nil : ShowImage(medium: "medium", original: "original"),
                 summary: withNilValues ? nil : summary,

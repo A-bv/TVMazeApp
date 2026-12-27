@@ -58,6 +58,14 @@ struct ShowSearchTransformerTests {
         #expect(transformedShows.first?.years == "2021")
     }
 
+    @Test func transformer_withUnusableOfficialSite_linksToTVmaze() {
+        let sut = makeSut()
+        let shows = FakeShowSearchData.makeShows(officialSite: "")
+        let transformedShows = sut.transform(shows)
+
+        #expect(transformedShows.first?.websiteURL == URL(string: "www.maze-url.com"))
+    }
+
     @Test func transformer_withUpcomingShow_usesDefaults() {
         let sut = makeSut()
         let shows = FakeShowSearchData.makeShows(isUpcoming: true)
