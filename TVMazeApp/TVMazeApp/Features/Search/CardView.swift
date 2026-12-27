@@ -26,7 +26,7 @@ struct CardView: View {
             Text(show.name)
                 .font(.headline)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("\(show.yearsText) • \(show.status)")
+            Text(show.statusText)
                 .fixedSize(horizontal: false, vertical: true)
             Label(show.ratingText, systemImage: Constants.ratingIcon)
                 .glassEffect()

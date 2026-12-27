@@ -1,17 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ • %@" : {
-      "shouldTranslate" : false,
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ • %2$@"
-          }
-        }
-      }
-    },
     "Data from TVmaze (CC BY-SA)" : {
       "localizations" : {
         "fr" : {

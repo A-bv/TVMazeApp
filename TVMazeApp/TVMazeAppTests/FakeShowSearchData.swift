@@ -16,7 +16,7 @@ enum FakeShowSearchData {
                 type: "type",
                 language: isUpcoming ? nil : "language",
                 genres: ["genres"],
-                status: "status",
+                status: isUpcoming ? "In Development" : "status",
                 premiered: isUpcoming ? nil : "2021-09-17",
                 ended: withNilValues ? nil : ended,
                 officialSite: withNilValues ? nil : "https://www.site.com",

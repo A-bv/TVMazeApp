@@ -85,7 +85,7 @@ extension TVMazeAPIServiceTests {
     }
 }
 
-private final class MockedURLSession: DataSession {
+final class MockedURLSession: DataSession {
     private let fakeData: Data
     private let statusCode: Int
     private let error: Error?

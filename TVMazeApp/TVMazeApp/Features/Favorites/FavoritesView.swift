@@ -35,7 +35,9 @@ struct FavoritesView: View {
                                 .clipShape(.rect(cornerRadius: Constants.thumbnailCornerRadius))
                             VStack(alignment: .leading) {
                                 Text(favorite.name).font(.headline)
-                                Text(favorite.showItem.yearsText)
+                                if !favorite.showItem.yearsText.isEmpty {
+                                    Text(favorite.showItem.yearsText)
+                                }
                             }
                         }
                         .spokenInEnglish(favorite.showItem.englishRow)

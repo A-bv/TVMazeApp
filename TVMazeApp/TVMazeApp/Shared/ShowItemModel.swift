@@ -9,7 +9,8 @@ import Foundation
 
 struct ShowItemModel: Identifiable, Equatable {
     private enum Constants {
-        static let unknownYears: LocalizedStringResource = "Upcoming"
+        static let upcoming: LocalizedStringResource = "Upcoming"
+        static let upcomingStatus = "In Development"
         static let noRating = String(localized: "N/A")
         static let ratingTitle: LocalizedStringResource = "Rating"
         static let spokenNoRating: LocalizedStringResource = "Not available"
@@ -30,7 +31,8 @@ struct ShowItemModel: Identifiable, Equatable {
     let websiteURL: URL?
     let lastUpdated: Date
 
-    var yearsText: String { years ?? String(localized: Constants.unknownYears) }
+    var yearsText: String { years ?? (isUpcoming ? String(localized: Constants.upcoming) : "") }
+    var statusText: String { [yearsText, status].filter { !$0.isEmpty }.joined(separator: " • ") }
     var ratingText: String { localRating ?? Constants.noRating }
     var summaryText: String { summary ?? Constants.noSummary }
 
@@ -43,7 +45,8 @@ struct ShowItemModel: Identifiable, Equatable {
     private var localRating: String? {
         rating.flatMap(Double.init)?.formatted(.number.precision(.fractionLength(1)))
     }
-    private var englishYears: String { years ?? Constants.unknownYears.inEnglish }
+    private var isUpcoming: Bool { status == Constants.upcomingStatus }
+    private var englishYears: String { years ?? (isUpcoming ? Constants.upcoming.inEnglish : "") }
     private var englishRating: String {
         "\(Constants.ratingTitle.inEnglish) \(rating ?? Constants.spokenNoRating.inEnglish)"
     }

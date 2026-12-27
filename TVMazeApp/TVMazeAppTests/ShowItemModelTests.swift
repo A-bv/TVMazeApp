@@ -28,6 +28,17 @@ struct ShowItemModelTests {
         let shows = FakeShowSearchData.makeShows(withNilValues: true, isUpcoming: true)
         let show = try #require(ShowSearchTransformer().transform(shows).first)
         #expect(show.spokenRating == "\(String(localized: "Rating")) \(String(localized: "Not available"))")
-        #expect(show.englishDetails == "Upcoming, status, type, genres")
+        #expect(show.englishDetails == "Upcoming, In Development, type, genres")
+        #expect(show.statusText == "\(String(localized: "Upcoming")) • In Development")
+    }
+
+    @Test func show_whenItRunsWithoutAPremiereDate_isNotUpcoming() throws {
+        let url = try #require(Bundle(for: MockedURLSession.self).url(forResource: "girls_search_response", withExtension: "json"))
+        let recordedShows = try JSONDecoder().decode([ShowSearchModel].self, from: Data(contentsOf: url))
+        let show = try #require(ShowSearchTransformer().transform(recordedShows).last)
+
+        #expect(show.years == nil)
+        #expect(show.statusText == "Running")
+        #expect(!show.englishCard.contains("Upcoming"))
     }
 }

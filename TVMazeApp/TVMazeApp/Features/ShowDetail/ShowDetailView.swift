@@ -49,7 +49,7 @@ struct ShowDetailView: View {
                     }
 
                     VStack(alignment: .leading) {
-                        Text("\(show.yearsText) • \(show.status)")
+                        Text(show.statusText)
                         Text([show.type, show.language].filter { !$0.isEmpty }.joined(separator: " • "))
                         Text(show.genres)
                     }
