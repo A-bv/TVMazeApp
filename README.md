@@ -1,13 +1,13 @@
 # TVMazeApp
 
-**Search TV shows, read their details, and keep favorites on device.**
+**An iOS app that helps you look up TV shows and keep your favorites.**
 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![iOS 26.5+](https://img.shields.io/badge/iOS-26.5%2B-007AFF?logo=apple&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-8E44AD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app, built with the most recent techniques at the time of writing (iOS 26, late 2026). It is deliberately kept minimal, without extra features or third-party dependencies, so each part is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full-featured version.
+Kept small on purpose, with no third-party library, so each part of an iOS app is quick to understand. See [TVMaze-plus](https://github.com/A-bv/TVMaze-plus) for the full version. The data comes from the [TVmaze API](https://www.tvmaze.com/api).
 
 <p align="center">
   <img src="docs/screenshots/search.png" width="190" alt="Search results for “stranger” shown as a horizontal carousel of poster cards">
@@ -18,10 +18,11 @@ TVMazeApp is a SwiftUI app that shows the fundamentals of an iOS app, built with
 
 ## Features
 
-- Search TV shows from the [TVmaze API](https://www.tvmaze.com/api).
-- Read a show's details and open its website.
-- Save favorites on device.
-- Use the app in English or French (show details stay in English).
+- **Search:** find a show by its name.
+- **Details:** read its rating, genres and summary, and open its website.
+- **Favorites:** save the shows you like on the iPhone.
+
+The app is in English and French. The details of a show stay in English.
 
 ## Architecture
 
@@ -97,6 +98,18 @@ On the diagram, the Screens are the Views. The Models are the data the parts pas
 
 - **SwiftData (iOS 17):** `@Model` defines a saved favorite, `@Query` reads the favorites and refreshes the views, and the model context adds and removes them, so the favorites screen needs no ViewModel.
 
+## Tests
+
+- **Unit tests (Swift Testing):** the search, the calls to the API and the saved favorites, without the internet.
+- **UI tests (XCTest):** the main actions, errors and French, with Apple's accessibility audit on every screen.
+- **No CI:** the tests run in Xcode, to keep the project small.
+
+## Accessibility
+
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
+
+**To reach 3/3:** let a keyboard reach the two links on a show's page, and make the pale text drawn by iOS easier to read.
+
 ## Build & run
 
 Requires Xcode 26.5 or later.
@@ -115,18 +128,6 @@ xcodebuild test -project TVMazeApp/TVMazeApp.xcodeproj -scheme TVMazeApp \
 ```
 
 Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by `xcrun simctl list devices available`.
-
-## Tests
-
-- **Unit tests (Swift Testing):** the service, the ViewModel, the Transformer and the saved favorites, without internet. The ViewModel has no UI code, so tests run it directly. One test decodes an answer recorded from the real API.
-- **UI tests (XCTest):** search, favorites, details, errors and French, with a fake service. Apple's accessibility audit checks every screen, except contrast on the details, text size on the welcome screen, and the search bar's clear button.
-- **No CI:** on purpose, to keep the project to what it needs to work. The tests run locally in Xcode.
-
-## Accessibility
-
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
-
-**To reach 3/3:** let a keyboard reach the two links on a show's page, and make the pale text drawn by iOS easier to read.
 
 ## Author
 
