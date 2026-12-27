@@ -32,7 +32,7 @@ The app follows MVVM.
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views and creates the ViewModel and the Local store. Views read and save in the Local store, load pictures through the Session, and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views and creates the ViewModel and the Local store. Views read and save in the Local store and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS.">
     </picture>
   </a>
   <br>
