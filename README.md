@@ -126,9 +126,7 @@ Replace `iPhone 17 Pro` with any iPhone simulator on iOS 26.5 or later listed by
 
 **Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
 
-- **Works:** VoiceOver reads each show in one go and announces searches. Text follows the user's chosen size, up to the largest.
-- **How:** Apple's components do most of the work. The app adds a few SwiftUI modifiers, and [one short file](TVMazeApp/TVMazeApp/Shared/SpokenEnglish.swift) that makes VoiceOver read English texts with an English voice.
-- **To fix:** a keyboard does not reach the two links on a show's page. Some text drawn by Apple is too pale, e.g. the search bar's hint.
+**To reach 3/3:** let a keyboard reach the two links on a show's page, and make the pale text drawn by iOS easier to read.
 
 ## Author
 
