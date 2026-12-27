@@ -13,6 +13,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let noResultsSearch = "nothing"
         static let failingSearch = "fail"
         static let failingOnceSearch = "retry"
+        static let newerSearch = "newer"
         static let showName = "Northern Lights"
         static let secondShowName = "Harbor Town"
         static let addLabel = "Add to favorites, Northern Lights"
@@ -27,6 +28,7 @@ final class TVMazeAppUITests: XCTestCase {
         static let creditTitle = "Data from TVmaze (CC BY-SA)"
         static let connectionErrorMessage = "Check your internet connection."
         static let retryTitle = "Try again"
+        static let updatedFavorite = "Northern Lights, 2019 – 2025"
         static let showCard = "Northern Lights, 2019, Running, Rating 8.1"
         static let showDetails = "2019, Running, Scripted, English, Drama"
         static let showSummary = "A sample show for UI tests."
@@ -74,6 +76,24 @@ final class TVMazeAppUITests: XCTestCase {
 
         openTab(Constants.favoritesTab, in: app)
         XCTAssertTrue(app.staticTexts[Constants.noFavoritesTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testFavoriteIsUpdatedByANewerSearch() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        let addButton = app.buttons[Constants.addLabel].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: Constants.timeout))
+        addButton.tap()
+        XCTAssertTrue(app.buttons[Constants.removeLabel].firstMatch.waitForExistence(timeout: Constants.timeout))
+
+        app.searchFields.buttons.firstMatch.tap()
+        search(Constants.newerSearch, in: app)
+        XCTAssertTrue(app.buttons[Constants.secondAddLabel].waitForNonExistence(timeout: Constants.timeout))
+
+        openTab(Constants.favoritesTab, in: app)
+        let favorite = app.descendants(matching: .any)[Constants.updatedFavorite].firstMatch
+        XCTAssertTrue(favorite.waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor
