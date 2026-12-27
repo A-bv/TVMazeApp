@@ -55,11 +55,48 @@ struct SavedShowModelTests {
         #expect(savedShow.showItem.ratingText == String(localized: "N/A"))
         #expect(savedShow.showItem.summaryText == String(localized: "No summary available."))
     }
+
+    @Test func savedShow_whenANewerVersionArrives_isUpdatedAndKeepsItsPlace() throws {
+        let savedShow = SavedShowModel(from: try makeShow())
+        let savedAt = savedShow.savedAt
+        let newerShow = makeVersion(of: savedShow.showItem, updatedAfter: 60)
+
+        savedShow.update(from: newerShow)
+
+        #expect(savedShow.showItem == newerShow)
+        #expect(savedShow.savedAt == savedAt)
+    }
+
+    @Test func savedShow_whenAnOlderVersionArrives_staysTheSame() throws {
+        let show = try makeShow()
+        let savedShow = SavedShowModel(from: show)
+
+        savedShow.update(from: makeVersion(of: show, updatedAfter: -60))
+
+        #expect(savedShow.showItem == show)
+    }
 }
 
 extension SavedShowModelTests {
     private func makeShow() throws -> ShowItemModel {
         try #require(ShowSearchTransformer().transform(FakeShowSearchData.makeShows()).first)
+    }
+
+    private func makeVersion(of show: ShowItemModel, updatedAfter seconds: TimeInterval) -> ShowItemModel {
+        ShowItemModel(
+            id: show.id,
+            name: "New name",
+            posterURL: URL(string: "https://example.com/poster.jpg"),
+            years: "2012 – 2030",
+            status: "New status",
+            genres: "New genre",
+            rating: "1.0",
+            largePosterURL: URL(string: "https://example.com/large.jpg"),
+            summary: "New summary",
+            type: "New type",
+            language: "New language",
+            websiteURL: URL(string: "https://example.com"),
+            lastUpdated: show.lastUpdated.addingTimeInterval(seconds))
     }
 
     private func makeContainer() throws -> ModelContainer {

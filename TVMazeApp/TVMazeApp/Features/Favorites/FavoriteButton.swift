@@ -47,5 +47,8 @@ struct FavoriteButton: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityInputLabels([Text(title)])
+        .onChange(of: show, initial: true) {
+            saved?.update(from: show)
+        }
     }
 }
