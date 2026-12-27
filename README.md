@@ -95,7 +95,7 @@ An object receives what it needs, instead of creating it.
 ## Tests
 
 - **Unit tests (Swift Testing):** the search, the calls to the API and the saved favorites, without the internet.
-- **UI tests (XCTest):** the main actions, errors and French, with Apple's accessibility audit on every screen.
+- **UI tests (XCTest):** the main actions, errors and French, with Apple's accessibility audit on every screen, except for a few checks.
 - **No CI:** the tests run in Xcode, to keep the project small.
 
 ## Accessibility
