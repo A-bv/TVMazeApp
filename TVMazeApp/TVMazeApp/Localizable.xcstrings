@@ -21,6 +21,16 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        }
+      }
+    },
     "TVmaze can't answer right now." : {
       "localizations" : {
         "fr" : {

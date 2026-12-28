@@ -14,6 +14,8 @@ struct FavoritesView: View {
         static let emptyTitle = String(localized: "No favorites yet")
         static let emptyMessage = String(localized: "Tap the heart on a show to keep it here.")
         static let emptyIcon = "heart"
+        static let deleteTitle = String(localized: "Delete")
+        static let deleteIcon = "trash"
         static let thumbnailWidth: CGFloat = 50
         static let thumbnailHeight: CGFloat = 75
         static let thumbnailCornerRadius: CGFloat = 8
@@ -42,10 +44,11 @@ struct FavoritesView: View {
                         }
                         .spokenInEnglish(favorite.showItem.englishRow)
                     }
-                }
-                .onDelete { offsets in
-                    for index in offsets {
-                        context.delete(favorites[index])
+                    .swipeActions {
+                        Button(Constants.deleteTitle, systemImage: Constants.deleteIcon, role: .destructive) {
+                            context.delete(favorite)
+                        }
+                        .labelStyle(.iconOnly)
                     }
                 }
             }
