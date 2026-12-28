@@ -44,7 +44,7 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 
 | Part | Name | Used for | From |
 | --- | --- | --- | --- |
-| Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows and their pictures | TVmaze |
+| Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows | TVmaze |
 
 </details>
 
