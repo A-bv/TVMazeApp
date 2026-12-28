@@ -12,6 +12,10 @@ import SwiftData
 struct TestHostApp: App {
     @State private var searchViewModel = SearchViewModel(service: FakeTVMazeAPIService())
 
+    init() {
+        SearchHint.makeReadable()
+    }
+
     var body: some Scene {
         WindowGroup {
             MainTabView(searchViewModel: searchViewModel)

@@ -11,7 +11,6 @@ import SwiftUI
 struct SearchView: View {
     private enum Constants {
         static let title = String(localized: "TV Shows")
-        static let searchPrompt = String(localized: "Search a show")
         static let errorTitle = String(localized: "Something went wrong")
         static let errorIcon = "exclamationmark.triangle"
         static let retryTitle = String(localized: "Try again")
@@ -33,7 +32,7 @@ struct SearchView: View {
                 .searchable(
                     text: $searchText,
                     placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: Constants.searchPrompt)
+                    prompt: SearchHint.text)
                 .onSubmit(of: .search) {
                     submittedSearch = searchText
                     submitCount += 1
