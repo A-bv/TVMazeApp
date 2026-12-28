@@ -26,13 +26,11 @@ The app is in English and French. The details of a show stay in English.
 
 ## Architecture
 
-The app follows MVVM.
-
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views and creates the ViewModel and the Local store. Views read and save in the Local store and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="MVVM architecture diagram: when the app starts, the App starts the Views and creates the ViewModel and the Local store. Views read and save in the Local store and send actions to their ViewModel. The ViewModel maps data with the Transformer and asks the Service for data. The Service sends requests through the Session, which reaches the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -72,12 +70,6 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 </details>
 
 ## Technical choices
-
-### Screens
-
-- **Observation (iOS 17):** Apple's latest way to update SwiftUI screens. A screen redraws when the data in its `@Observable` ViewModel changes.
-- **SwiftData (iOS 17):** Apple's latest way to save data on the device. The screens stay up to date with it, e.g. the favorites.
-- **Liquid Glass (iOS 26):** Apple's see-through material, for what floats over the content, e.g. the heart on a poster.
 
 ### Concurrency
 
