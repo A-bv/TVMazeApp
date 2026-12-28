@@ -60,6 +60,8 @@ struct ShowDetailView: View {
 
                 Spacer()
                 Text(show.summaryText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .focusable()
                     .environment(\.locale, show.summary == nil ? .current : .english)
                     .accessibilityElement(children: .contain)
 
