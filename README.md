@@ -92,9 +92,9 @@ An object receives what it needs, instead of creating it.
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, one still open.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, with no known problem left.
 
-**To reach 3/3:** make the hint in the search field darker, then listen to the app with VoiceOver.
+**To reach 3/3:** listen to the app with VoiceOver.
 
 ## Build & run
 
