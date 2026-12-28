@@ -92,9 +92,9 @@ An object receives what it needs, instead of creating it.
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, with no known problem left.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, one still open.
 
-**To reach 3/3:** listen to the app with VoiceOver.
+**To reach 3/3:** make the word "Delete" easier to read when swiping a favorite, then listen to the app with VoiceOver.
 
 ## Build & run
 
