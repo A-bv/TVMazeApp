@@ -92,9 +92,9 @@ An object receives what it needs, instead of creating it.
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, one still open.
 
-**To reach 3/3:** let a keyboard reach the two links on a show's page, and make the pale text drawn by iOS easier to read.
+**To reach 3/3:** make the hint in the search field darker, then listen to the app with VoiceOver.
 
 ## Build & run
 
