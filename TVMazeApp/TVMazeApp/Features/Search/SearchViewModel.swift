@@ -30,6 +30,8 @@ final class SearchViewModel {
         }
     }
 
+    static let startMessage = String(localized: "Type a show's name and press Search.")
+
     private let service: TVMazeAPIService
     private let transformer = ShowSearchTransformer()
 
@@ -39,9 +41,9 @@ final class SearchViewModel {
         self.service = service
     }
 
-    var announcement: String? {
+    var announcement: String {
         switch state {
-        case .idle: nil
+        case .idle: Self.startMessage
         case .loading: String(localized: "Loading")
         case .loaded(let shows, _): String(localized: "\(shows.count) results")
         case .failed(let failure): failure.message
@@ -49,7 +51,11 @@ final class SearchViewModel {
     }
 
     func loadShows(entry: String) async {
-        guard !entry.isEmpty else { return }
+        let entry = entry.trimmingCharacters(in: .whitespaces)
+        guard !entry.isEmpty else {
+            state = .idle
+            return
+        }
         if case .loaded(_, entry) = state { return }
         state = .loading
         do {

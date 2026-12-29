@@ -11,6 +11,7 @@ final class TVMazeAppUITests: XCTestCase {
     private enum Constants {
         static let search = "show"
         static let noResultsSearch = "nothing"
+        static let blankSearch = "   "
         static let failingSearch = "fail"
         static let failingOnceSearch = "retry"
         static let newerSearch = "newer"
@@ -183,6 +184,18 @@ final class TVMazeAppUITests: XCTestCase {
         let app = launchedApp()
         search(Constants.noResultsSearch, in: app)
         XCTAssertTrue(app.staticTexts[Constants.noResultsTitle].waitForExistence(timeout: Constants.timeout))
+    }
+
+    @MainActor
+    func testBlankSearchGoesBackToTheStartMessage() {
+        let app = launchedApp()
+        search(Constants.search, in: app)
+        XCTAssertTrue(app.buttons[Constants.showCard].waitForExistence(timeout: Constants.timeout))
+
+        app.searchFields.buttons.firstMatch.tap()
+        search(Constants.blankSearch, in: app)
+
+        XCTAssertTrue(app.staticTexts[Constants.welcomeTitle].waitForExistence(timeout: Constants.timeout))
     }
 
     @MainActor

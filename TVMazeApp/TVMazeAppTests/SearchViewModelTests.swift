@@ -48,7 +48,6 @@ struct SearchViewModelTests {
 
     @Test func viewModel_whenSearchEnds_announcesTheResultsOrTheError() async {
         let sut = makeSut(service: MockTVMazeAPIService(mockedShows: FakeShowSearchData.makeShows()))
-        #expect(sut.announcement == nil)
         await sut.loadShows(entry: "girls")
         #expect(sut.announcement == String(localized: "\(1) results"))
 
@@ -65,14 +64,25 @@ struct SearchViewModelTests {
         #expect(sut.announcement == String(localized: "Loading"))
     }
 
-    @Test func viewModel_whenEntryIsEmpty_doesNotSearch() async {
-        let service = MockTVMazeAPIService(mockedShows: [])
+    @Test(arguments: ["", "   "])
+    func viewModel_whenEntryIsBlank_goesBackToTheStartMessage(entry: String) async {
+        let service = MockTVMazeAPIService(mockedShows: FakeShowSearchData.makeShows())
         let sut = makeSut(service: service)
 
-        await sut.loadShows(entry: "")
+        await sut.loadShows(entry: "girls")
+        await sut.loadShows(entry: entry)
 
-        #expect(service.fetchCallCount == 0)
+        #expect(service.fetchCallCount == 1)
         #expect(sut.state == .idle)
+        #expect(sut.announcement == String(localized: "Type a show's name and press Search."))
+    }
+
+    @Test func viewModel_whenEntryHasSpacesAround_searchesWithoutThem() async {
+        let sut = makeSut(service: MockTVMazeAPIService(mockedShows: []))
+
+        await sut.loadShows(entry: " girls ")
+
+        #expect(sut.state == .loaded(shows: [], entry: "girls"))
     }
 
     @Test func viewModel_whenEntryIsAlreadyLoaded_doesNotSearchAgain() async {

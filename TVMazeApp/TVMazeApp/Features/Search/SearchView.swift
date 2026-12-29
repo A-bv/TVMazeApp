@@ -15,7 +15,6 @@ struct SearchView: View {
         static let errorIcon = "exclamationmark.triangle"
         static let retryTitle = String(localized: "Try again")
         static let emptyTitle = String(localized: "Search for a show")
-        static let emptyMessage = String(localized: "Type a show's name and press Search.")
         static let emptyIcon = "tv"
     }
     
@@ -38,9 +37,7 @@ struct SearchView: View {
                     submitCount += 1
                 }
                 .onChange(of: viewModel.state) {
-                    if let announcement = viewModel.announcement {
-                        AccessibilityNotification.Announcement(announcement).post()
-                    }
+                    AccessibilityNotification.Announcement(viewModel.announcement).post()
                 }
                 .task(id: submitCount) {
                     await viewModel.loadShows(entry: submittedSearch)
@@ -55,7 +52,7 @@ struct SearchView: View {
             ContentUnavailableView(
                 Constants.emptyTitle,
                 systemImage: Constants.emptyIcon,
-                description: Text(Constants.emptyMessage).foregroundStyle(.primary))
+                description: Text(SearchViewModel.startMessage).foregroundStyle(.primary))
         case .failed(let failure):
             ContentUnavailableView {
                 Label(Constants.errorTitle, systemImage: Constants.errorIcon)
