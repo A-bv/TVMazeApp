@@ -67,6 +67,7 @@ struct SearchView: View {
             .accessibilityElement(children: .contain)
         case .loading:
             ProgressView()
+                .accessibilityLabel(viewModel.announcement)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let shows, let entry) where shows.isEmpty:
             ContentUnavailableView.search(text: entry)
