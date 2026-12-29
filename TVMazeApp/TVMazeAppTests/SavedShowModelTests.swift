@@ -71,6 +71,17 @@ struct SavedShowModelTests {
         #expect(savedShow.showItem.summaryText == String(localized: "No summary available."))
     }
 
+    @Test(arguments: [("8.1", 8.1), ("10.0", 10), ("N/A", nil), ("", nil), (nil, nil)] as [(String?, Double?)])
+    func savedShow_withARatingSavedAsTextByAnOlderVersion_readsItAsANumber(savedRating: String?, rating: Double?) throws {
+        let savedShow = SavedShowModel(from: try makeShow())
+        savedShow.rating = savedRating
+        #expect(savedShow.showItem.rating == rating)
+    }
+
+    @Test func savedShow_whenSaved_keepsItsRatingWithADotInEveryRegion() throws {
+        #expect(SavedShowModel(from: try makeShow()).rating == "5.4")
+    }
+
     @Test func savedShow_whenANewerVersionArrives_isUpdatedAndKeepsItsPlace() throws {
         let savedShow = SavedShowModel(from: try makeShow())
         let savedAt = savedShow.savedAt
@@ -105,7 +116,7 @@ extension SavedShowModelTests {
             years: "2012 – 2030",
             status: "New status",
             genres: "New genre",
-            rating: "1.0",
+            rating: 1.0,
             largePosterURL: URL(string: "https://example.com/large.jpg"),
             summary: "New summary",
             type: "New type",

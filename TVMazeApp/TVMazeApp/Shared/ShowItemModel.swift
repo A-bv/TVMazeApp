@@ -23,7 +23,7 @@ struct ShowItemModel: Identifiable, Equatable {
     let years: String?
     let status: String
     let genres: String
-    let rating: String?
+    let rating: Double?
     let largePosterURL: URL?
     let summary: String?
     let type: String
@@ -42,13 +42,15 @@ struct ShowItemModel: Identifiable, Equatable {
     var englishRow: String { spoken([name, englishYears]) }
     var englishDetails: String { spoken([englishYears, status, type, language, genres]) }
 
-    private var localRating: String? {
-        rating.flatMap(Double.init)?.formatted(.number.precision(.fractionLength(1)))
-    }
+    private var localRating: String? { formattedRating(in: .current) }
     private var isUpcoming: Bool { status == Constants.upcomingStatus }
     private var englishYears: String { years ?? (isUpcoming ? Constants.upcoming.inEnglish : "") }
     private var englishRating: String {
-        "\(Constants.ratingTitle.inEnglish) \(rating ?? Constants.spokenNoRating.inEnglish)"
+        "\(Constants.ratingTitle.inEnglish) \(formattedRating(in: .english) ?? Constants.spokenNoRating.inEnglish)"
+    }
+
+    private func formattedRating(in locale: Locale) -> String? {
+        rating?.formatted(.number.precision(.fractionLength(1)).locale(locale))
     }
 
     private func spoken(_ parts: [String]) -> String {

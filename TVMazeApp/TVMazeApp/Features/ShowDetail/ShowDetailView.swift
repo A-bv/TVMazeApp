@@ -102,7 +102,7 @@ struct ShowDetailView: View {
             years: "2008 – 2019",
             status: "Ended",
             genres: "Drama, Crime, Thriller",
-            rating: "9.2",
+            rating: 9.2,
             largePosterURL: URL(string: "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg"),
             summary: "Breaking Bad follows protagonist Walter White, a chemistry teacher who lives in New Mexico with his wife and teenage son who has cerebral palsy. White is diagnosed with Stage III cancer and given a prognosis of two years left to live. With a new sense of fearlessness based on his medical prognosis, and a desire to secure his family's financial security, White chooses to enter a dangerous world of drugs and crime and ascends to power in this world.",
             type: "Scripted",

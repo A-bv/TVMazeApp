@@ -30,7 +30,7 @@ struct ShowSearchTransformer {
                 years: buildTimeRange(start: show.premiered, end: show.ended),
                 status: show.status,
                 genres: show.genres.joined(separator: ", "),
-                rating: formatRating(rating: show.rating.average),
+                rating: show.rating.average,
                 largePosterURL: makeURL(string: show.image?.original),
                 summary: cleanSummary(htmlSummary: show.summary),
                 type: show.type,
@@ -53,11 +53,6 @@ struct ShowSearchTransformer {
     private func makeURL(string: String?) -> URL? {
         guard let string else { return nil }
         return URL(string: string)
-    }
-    
-    private func formatRating(rating: Double?) -> String? {
-        guard let rating else { return nil }
-        return String(format: "%.1f", rating)
     }
     
     private func cleanSummary(htmlSummary: String?) -> String? {

@@ -32,7 +32,7 @@ final class SavedShowModel {
         years = show.years
         status = show.status
         genres = show.genres
-        rating = show.rating
+        rating = show.rating?.description
         largePosterURL = show.largePosterURL
         summary = show.summary
         type = show.type
@@ -48,7 +48,7 @@ final class SavedShowModel {
         years = show.years
         status = show.status
         genres = show.genres
-        rating = show.rating
+        rating = show.rating?.description
         largePosterURL = show.largePosterURL
         summary = show.summary
         type = show.type
@@ -65,7 +65,7 @@ final class SavedShowModel {
             years: years,
             status: status,
             genres: genres,
-            rating: rating,
+            rating: rating.flatMap(Double.init),
             largePosterURL: largePosterURL,
             summary: summary,
             type: type,

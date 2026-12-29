@@ -19,7 +19,7 @@ struct ShowSearchTransformerTests {
         #expect(transformedShows.count == 1)
         #expect(transformedShows.first?.name == "valid name")
         #expect(transformedShows.first?.years == "2021 – 2022")
-        #expect(transformedShows.first?.rating == "5.4")
+        #expect(transformedShows.first?.rating == 5.4)
         #expect(transformedShows.first?.summary == "Text test.")
         #expect(transformedShows.first?.websiteURL == URL(string: "https://www.site.com"))
         #expect(transformedShows.first?.lastUpdated == Date(timeIntervalSince1970: 1790843609))
