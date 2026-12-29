@@ -22,7 +22,7 @@ Kept small on purpose, with no third-party library, so each part of an iOS app i
 - **Details:** read its rating, genres and summary, and open its website.
 - **Favorites:** save the shows you like on the iPhone.
 
-The app is in English and French. The details of a show stay in English.
+The app runs on iPhone and iPad, in English and French. The details of a show stay in English.
 
 ## Architecture
 
