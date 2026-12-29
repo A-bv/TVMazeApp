@@ -44,6 +44,7 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 
 | Part | Name | Used for | From |
 | --- | --- | --- | --- |
+| Views | [UIKit](https://developer.apple.com/documentation/uikit) | the color of the search field's hint | Apple |
 | Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows | TVmaze |
 
 </details>
