@@ -26,6 +26,8 @@ The app runs on iPhone and iPad, in English and French. The details of a show st
 
 ## Architecture
 
+MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen).
+
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
@@ -37,15 +39,28 @@ The app runs on iPhone and iPad, in English and French. The details of a show st
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen).
-
 <details>
 <summary><b>Built with</b></summary>
 
-| Part | Name | Used for | From |
-| --- | --- | --- | --- |
-| Views | [UIKit](https://developer.apple.com/documentation/uikit) | the color of the search field's hint | Apple |
-| Web API | [TVmaze API](https://www.tvmaze.com/api) | the shows | TVmaze |
+**Framework:** imported code that calls the app. **External:** a service outside the app.
+
+<table>
+  <tr><th>From</th><th>Kind</th><th>Part</th><th>Name</th><th>Used for</th></tr>
+  <tr>
+    <th>Apple</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/framework-dark.svg"><img src="docs/tags/framework-light.svg" alt="Framework"></picture></td>
+    <td>Views</td>
+    <td><a href="https://developer.apple.com/documentation/uikit">UIKit</a></td>
+    <td>Colors the hint in the search field.</td>
+  </tr>
+  <tr>
+    <th>TVmaze</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/external-dark.svg"><img src="docs/tags/external-light.svg" alt="External"></picture></td>
+    <td>Web API</td>
+    <td><a href="https://www.tvmaze.com/api">TVmaze API</a></td>
+    <td>Provides the shows.</td>
+  </tr>
+</table>
 
 </details>
 
